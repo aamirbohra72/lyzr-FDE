@@ -1,0 +1,46 @@
+{
+  "provider": "lyzr",
+  "n_events": 455,
+  "signature_cache": false,
+  "preflight": {
+    "n_events": 455,
+    "naive_llm_calls": 455,
+    "optimized_llm_calls": 16,
+    "cheap_path_events": 200,
+    "naive_prompt_tokens": 48078,
+    "optimized_prompt_tokens": 6950,
+    "naive_est_cost_usd": 0.939195,
+    "optimized_est_cost_usd": 0.00277,
+    "est_cost_cut_pct": 99.7,
+    "naive_tokens_per_task": 285.67,
+    "optimized_tokens_per_task": 21.6,
+    "note": "Preflight using tiktoken on the actual prompts + 180 completion tokens/call guess + OpenAI list prices. Live Studio run replaces the guess with API usage and adds latency."
+  },
+  "optimized": {
+    "n_events": 455,
+    "n_labeled": 40,
+    "n_noise": 200,
+    "n_escalated": 255,
+    "n_llm_calls": 16,
+    "n_clusters": 69,
+    "accuracy_category_macro_f1": 1.0,
+    "accuracy_root_cause": 1.0,
+    "accuracy_remediation": 1.0,
+    "freeform_remediation_count": 0,
+    "false_escalation_rate": 0.0,
+    "p50_latency_ms_all": 3550.1,
+    "p95_latency_ms_all": 5162.3,
+    "p50_latency_ms_escalated": 4506.8,
+    "p95_latency_ms_escalated": 5544.8,
+    "tokens_total": 8200,
+    "tokens_per_task": 18.02,
+    "cost_total_usd": 0.001793,
+    "cost_per_task_usd": 3.94e-06,
+    "wall_clock_s": 19.51,
+    "throughput_tasks_per_min": 1399.26,
+    "path_counts": {
+      "cluster-llm": 255,
+      "cheap-noise": 200
+    }
+  }
+}

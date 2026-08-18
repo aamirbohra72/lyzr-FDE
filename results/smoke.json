@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "live_status": "ok",
+  "failures": [],
+  "report": {
+    "cheap_path": {
+      "noise_filtered": true,
+      "incident_not_filtered": true
+    },
+    "live": {
+      "latency_ms": 4426.8,
+      "gt": [
+        "database",
+        "connection_pool_exhaustion",
+        "increase_db_pool"
+      ],
+      "pred": [
+        "database",
+        "connection_pool_exhaustion",
+        "increase_db_pool"
+      ],
+      "raw": "{\n  \"is_incident\": true,\n  \"category\": \"database\",\n  \"root_cause\": \"connection_pool_exhaustion\",\n  \"remediation\": \"increase_db_pool\",\n  \"confidence\": 0.95,\n  \"rationale\": \"remaining connection slots are reserved for non-replication superuser connections\",\n  \"human_review\": false\n}"
+    }
+  },
+  "agent": "https://studio.lyzr.ai/agent/6a843b5ad108a5519f0e0b47"
+}

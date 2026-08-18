@@ -1,0 +1,561 @@
+event_id,ts,service,severity,message,gt_category,gt_root_cause,gt_remediation,is_labeled,is_noise
+evt-000001,2026-08-17T10:51:35.181000+00:00,payments-gw,ERROR,payments-gw: downstream payment-processor timed out after 15000ms (gateway timeout). No charge confirmation received. rid=req_148581786231,,,,no,no
+evt-000002,2026-08-17T12:41:06.478000+00:00,checkout-api,ERROR,"Could not obtain JDBC connection from pool after 30000ms: HikariPool-1 - Connection is not available, request timed out after 30000ms (checkout-db, active=50). rid=req_792755129397",,,,no,no
+evt-000003,2026-08-17T12:17:38.372000+00:00,checkout-api,ERROR,TypeError: Cannot read properties of undefined (reading 'items') in checkout CartService.addItem after deploy checkout-api:1.18.0 rid=req_940786979187,,,,no,no
+evt-000004,2026-08-17T09:45:29.179000+00:00,inventory-svc,ERROR,kafka consumer lag=120000 on inventory.updates (group inventory-svc-g1); offset commit failed after rebalance. rid=req_013684620811,,,,no,no
+evt-000005,2026-08-17T13:05:14.385000+00:00,checkout-api,ERROR,"org.postgresql.util.PSQLException: FATAL: remaining connection slots are reserved for non-replication superuser connections datasource=checkout-db pool=HikariPool-1 active=50 idle=0 awaiting=24 rid=req_340804885228
+    at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:180)
+    at com.lyzr.checkout.OrderRepo.insert(OrderRepo.java:88)",database,connection_pool_exhaustion,increase_db_pool,yes,no
+evt-000006,2026-08-17T09:19:52.728000+00:00,payments-gw,ERROR,"PaymentProcessorException: POST https://api.stripe.com/v1/charges → HTTP 504 Gateway Timeout after 15000ms charge_id=ch_pending rid=req_950378867924
+    at com.lyzr.pay.StripeClient.charge(StripeClient.java:201)",,,,no,no
+evt-000007,2026-08-17T08:54:06.859000+00:00,cart-svc,ERROR,redis.clients.jedis.exceptions.JedisDataException: OOM command not allowed when used memory > 'maxmemory'. evicted_keys=18420 used_memory=2040109465 maxmemory=2040109465 rid=req_090170799779,cache,memory_pressure,scale_up_replicas,yes,no
+evt-000008,2026-08-17T11:01:50.310000+00:00,payments-gw,ERROR,"PaymentProcessorException: POST https://api.stripe.com/v1/charges → HTTP 504 Gateway Timeout after 15000ms charge_id=ch_pending rid=req_617064181373
+    at com.lyzr.pay.StripeClient.charge(StripeClient.java:201)",,,,no,no
+evt-000009,2026-08-17T09:26:22.464000+00:00,inventory-svc,INFO,connection pool stats active=3 idle=12 waiters=0 rid=req_707675742947,,,,no,yes
+evt-000010,2026-08-17T10:16:52.694000+00:00,cart-svc,INFO,liveness probe passed kube_probe=http host=ip-10-0-4-162 rid=req_883075619976,,,,no,yes
+evt-000011,2026-08-17T11:24:58.406000+00:00,auth-svc,INFO,login success user_hash=9424aed5 method=password rid=req_117300018982,,,,no,yes
+evt-000012,2026-08-17T13:06:21.997000+00:00,auth-svc,INFO,cache HIT key=session:92f837d4 ttl=300 rid=req_308218044268,,,,no,yes
+evt-000013,2026-08-17T08:04:27.867000+00:00,worker-jobs,ERROR,filesystem /var at 96% on worker-jobs; log rotation failed: ENOSPC (no space left on device) rid=req_968933965183,,,,no,no
+evt-000014,2026-08-17T11:16:24.525000+00:00,inventory-svc,ERROR,org.apache.kafka.clients.consumer.CommitFailedException: Commit cannot be completed since the group has already rebalanced. consumer_lag=128441 topic=inventory.updates group=inventory-svc-g1 rid=req_417827557715,,,,no,no
+evt-000015,2026-08-17T12:19:29.625000+00:00,api-gateway,INFO,metrics scrape /metrics 200 bytes=2048 rid=req_218212526070,,,,no,yes
+evt-000016,2026-08-17T12:50:30.388000+00:00,inventory-svc,ERROR,org.apache.kafka.clients.consumer.CommitFailedException: Commit cannot be completed since the group has already rebalanced. consumer_lag=128441 topic=inventory.updates group=inventory-svc-g1 rid=req_139710314903,,,,no,no
+evt-000017,2026-08-17T11:22:21.222000+00:00,notify-svc,INFO,cache HIT key=session:f396ea37 ttl=300 rid=req_767695941207,,,,no,yes
+evt-000018,2026-08-17T09:02:51.023000+00:00,cart-svc,ERROR,"Redis eviction storm: used_memory at maxmemory, keys evicted continuously on cart-svc replica. SET session failed. rid=req_496913814495",,,,no,no
+evt-000019,2026-08-17T08:52:05.189000+00:00,payments-gw,ERROR,com.stripe.exception.RateLimitError: HTTP 429 Too Many Requests from api.stripe.com retry-after=12 request-id=req_stripe_53f30073 rid=req_943221867411,,,,no,no
+evt-000020,2026-08-17T09:34:34.470000+00:00,inventory-svc,ERROR,org.apache.kafka.clients.consumer.CommitFailedException: Commit cannot be completed since the group has already rebalanced. consumer_lag=128441 topic=inventory.updates group=inventory-svc-g1 rid=req_526830252568,,,,no,no
+evt-000021,2026-08-17T13:52:04.884000+00:00,auth-svc,INFO,login success user_hash=0e9058b6 method=password rid=req_040595660945,,,,no,yes
+evt-000022,2026-08-17T09:45:53.927000+00:00,notify-svc,WARN,deprecated API usage endpoint=/v1/orders/legacy caller=mobile-ios rid=req_188029879499 — still served,,,,no,yes
+evt-000023,2026-08-17T10:07:03.517000+00:00,auth-svc,INFO,liveness probe passed kube_probe=http host=ip-10-0-2-59 rid=req_466392613993,,,,no,yes
+evt-000024,2026-08-17T11:16:03.867000+00:00,api-gateway,INFO,metrics scrape /metrics 200 bytes=2048 rid=req_372646369774,,,,no,yes
+evt-000025,2026-08-17T10:43:22.654000+00:00,api-gateway,INFO,GET /api/v1/cart status=200 bytes=512 rid=req_174146312978 ua=okhttp,,,,no,yes
+evt-000026,2026-08-17T09:38:31.279000+00:00,auth-svc,INFO,login success user_hash=8e867f3c method=password rid=req_900944262486,,,,no,yes
+evt-000027,2026-08-17T10:39:49.296000+00:00,checkout-api,ERROR,"java.lang.NullPointerException: Cannot invoke ""Cart.getItems()"" because ""cart"" is null at com.lyzr.checkout.CartService.addItem(CartService.java:41) deploy=checkout-api:1.18.0 rid=req_894240622233
+    at com.lyzr.checkout.CheckoutController.post(CheckoutController.java:22)",,,,no,no
+evt-000028,2026-08-17T12:30:40.048000+00:00,checkout-api,ERROR,"org.postgresql.util.PSQLException: FATAL: remaining connection slots are reserved for non-replication superuser connections datasource=checkout-db pool=HikariPool-1 active=50 idle=0 awaiting=24 rid=req_652613925183
+    at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:180)
+    at com.lyzr.checkout.OrderRepo.insert(OrderRepo.java:88)",,,,no,no
+evt-000029,2026-08-17T13:58:02.801000+00:00,checkout-api,ERROR,TypeError: Cannot read properties of undefined (reading 'items') in checkout CartService.addItem after deploy checkout-api:1.18.0 rid=req_740157038122,,,,no,no
+evt-000030,2026-08-17T10:48:54.682000+00:00,cart-svc,WARN,deprecated API usage endpoint=/v1/orders/legacy caller=mobile-ios rid=req_474010721878 — still served,,,,no,yes
+evt-000031,2026-08-17T13:48:31.936000+00:00,payments-gw,ERROR,"PaymentProcessorException: POST https://api.stripe.com/v1/charges → HTTP 504 Gateway Timeout after 15000ms charge_id=ch_pending rid=req_867741298945
+    at com.lyzr.pay.StripeClient.charge(StripeClient.java:201)",,,,no,no
+evt-000032,2026-08-17T12:53:24.402000+00:00,checkout-api,ERROR,"Could not obtain JDBC connection from pool after 30000ms: HikariPool-1 - Connection is not available, request timed out after 30000ms (checkout-db, active=50). rid=req_747668980598",,,,no,no
+evt-000033,2026-08-17T11:18:57.692000+00:00,auth-svc,ERROR,"com.lyzr.auth.JwtException: JWT expired at 2026-08-17T12:00:00Z, current time 2026-08-17T14:22:01Z. Also failed to fetch JWKS from https://idp.internal/.well-known/jwks.json status=401 invalid_client rid=req_184265504360
+    at com.lyzr.auth.TokenVerifier.verify(TokenVerifier.java:64)",auth,expired_credentials,rotate_credentials,yes,no
+evt-000034,2026-08-17T11:46:59.495000+00:00,worker-jobs,ERROR,java.io.IOException: No space left on device writing /var/log/worker/jobs.log disk_used_pct=97 mount=/var host=ip-10-0-3-116 rid=req_079257368565,,,,no,no
+evt-000035,2026-08-17T10:17:50.331000+00:00,api-gateway,INFO,GET /api/v1/cart status=200 bytes=512 rid=req_604561743101 ua=okhttp,,,,no,yes
+evt-000036,2026-08-17T08:39:51.017000+00:00,auth-svc,ERROR,"com.lyzr.auth.JwtException: JWT expired at 2026-08-17T12:00:00Z, current time 2026-08-17T14:22:01Z. Also failed to fetch JWKS from https://idp.internal/.well-known/jwks.json status=401 invalid_client rid=req_598569888727
+    at com.lyzr.auth.TokenVerifier.verify(TokenVerifier.java:64)",,,,no,no
+evt-000037,2026-08-17T13:39:09.061000+00:00,api-gateway,INFO,metrics scrape /metrics 200 bytes=2048 rid=req_647939482105,,,,no,yes
+evt-000038,2026-08-17T12:09:32.015000+00:00,notify-svc,WARN,deprecated API usage endpoint=/v1/orders/legacy caller=mobile-ios rid=req_111109516823 — still served,,,,no,yes
+evt-000039,2026-08-17T08:33:01.971000+00:00,checkout-api,ERROR,"Could not obtain JDBC connection from pool after 30000ms: HikariPool-1 - Connection is not available, request timed out after 30000ms (checkout-db, active=50). rid=req_075537151055",,,,no,no
+evt-000040,2026-08-17T09:29:51.335000+00:00,inventory-svc,ERROR,org.apache.kafka.clients.consumer.CommitFailedException: Commit cannot be completed since the group has already rebalanced. consumer_lag=128441 topic=inventory.updates group=inventory-svc-g1 rid=req_910798315551,,,,no,no
+evt-000041,2026-08-17T10:24:44.346000+00:00,payments-gw,WARN,retry succeeded on attempt=2 op=fetch-profile rid=req_955243584462 elapsed_ms=40,,,,no,yes
+evt-000042,2026-08-17T11:29:41.986000+00:00,payments-gw,ERROR,com.stripe.exception.RateLimitError: HTTP 429 Too Many Requests from api.stripe.com retry-after=12 request-id=req_stripe_02740f73 rid=req_202466031958,,,,no,no
+evt-000043,2026-08-17T10:41:27.313000+00:00,payments-gw,ERROR,Stripe RateLimitError 429 on /v1/payment_intents; quota exceeded for live mode. rid=req_353449035452,payments,rate_limited,request_quota_increase,yes,no
+evt-000044,2026-08-17T11:23:30.831000+00:00,payments-gw,WARN,deprecated API usage endpoint=/v1/orders/legacy caller=mobile-ios rid=req_075051409106 — still served,,,,no,yes
+evt-000045,2026-08-17T12:27:24.295000+00:00,inventory-svc,ERROR,kafka consumer lag=120000 on inventory.updates (group inventory-svc-g1); offset commit failed after rebalance. rid=req_591139978315,,,,no,no
+evt-000046,2026-08-17T12:07:48.277000+00:00,api-gateway,INFO,metrics scrape /metrics 200 bytes=2048 rid=req_465332894722,,,,no,yes
+evt-000047,2026-08-17T12:50:03.161000+00:00,checkout-api,INFO,scheduled job completed job=session-cleanup rows=12 duration_ms=88 rid=req_346809914267,,,,no,yes
+evt-000048,2026-08-17T09:37:59.309000+00:00,api-gateway,INFO,GET /api/v1/cart status=200 bytes=512 rid=req_655088327187 ua=okhttp,,,,no,yes
+evt-000049,2026-08-17T08:46:22.594000+00:00,payments-gw,ERROR,"PaymentProcessorException: POST https://api.stripe.com/v1/charges → HTTP 504 Gateway Timeout after 15000ms charge_id=ch_pending rid=req_984541677891
+    at com.lyzr.pay.StripeClient.charge(StripeClient.java:201)",,,,no,no
+evt-000050,2026-08-17T08:42:49.512000+00:00,payments-gw,ERROR,"PaymentProcessorException: POST https://api.stripe.com/v1/charges → HTTP 504 Gateway Timeout after 15000ms charge_id=ch_pending rid=req_623803078132
+    at com.lyzr.pay.StripeClient.charge(StripeClient.java:201)",,,,no,no
+evt-000051,2026-08-17T10:48:18.740000+00:00,checkout-api,ERROR,"java.lang.NullPointerException: Cannot invoke ""Cart.getItems()"" because ""cart"" is null at com.lyzr.checkout.CartService.addItem(CartService.java:41) deploy=checkout-api:1.18.0 rid=req_500000441294
+    at com.lyzr.checkout.CheckoutController.post(CheckoutController.java:22)",,,,no,no
+evt-000052,2026-08-17T13:31:32.452000+00:00,checkout-api,WARN,deprecated API usage endpoint=/v1/orders/legacy caller=mobile-ios rid=req_088794019516 — still served,,,,no,yes
+evt-000053,2026-08-17T11:36:48.806000+00:00,checkout-api,ERROR,"java.lang.NullPointerException: Cannot invoke ""Cart.getItems()"" because ""cart"" is null at com.lyzr.checkout.CartService.addItem(CartService.java:41) deploy=checkout-api:1.18.0 rid=req_192936248351
+    at com.lyzr.checkout.CheckoutController.post(CheckoutController.java:22)",,,,no,no
+evt-000054,2026-08-17T12:09:02.382000+00:00,payments-gw,ERROR,com.stripe.exception.RateLimitError: HTTP 429 Too Many Requests from api.stripe.com retry-after=12 request-id=req_stripe_26a9e100 rid=req_777681000654,,,,no,no
+evt-000055,2026-08-17T11:07:38.836000+00:00,worker-jobs,ERROR,java.io.IOException: No space left on device writing /var/log/worker/jobs.log disk_used_pct=97 mount=/var host=ip-10-0-1-182 rid=req_749555305586,,,,no,no
+evt-000056,2026-08-17T09:23:34.311000+00:00,worker-jobs,ERROR,java.io.IOException: No space left on device writing /var/log/worker/jobs.log disk_used_pct=97 mount=/var host=ip-10-0-2-136 rid=req_473000594905,,,,no,no
+evt-000057,2026-08-17T08:57:59.326000+00:00,cart-svc,ERROR,"Redis eviction storm: used_memory at maxmemory, keys evicted continuously on cart-svc replica. SET session failed. rid=req_143446395572",,,,no,no
+evt-000058,2026-08-17T11:00:09.235000+00:00,checkout-api,ERROR,"java.lang.NullPointerException: Cannot invoke ""Cart.getItems()"" because ""cart"" is null at com.lyzr.checkout.CartService.addItem(CartService.java:41) deploy=checkout-api:1.18.0 rid=req_017806602466
+    at com.lyzr.checkout.CheckoutController.post(CheckoutController.java:22)",,,,no,no
+evt-000059,2026-08-17T12:40:21.150000+00:00,payments-gw,ERROR,"PaymentProcessorException: POST https://api.stripe.com/v1/charges → HTTP 504 Gateway Timeout after 15000ms charge_id=ch_pending rid=req_837878863625
+    at com.lyzr.pay.StripeClient.charge(StripeClient.java:201)",payments,downstream_timeout,retry_with_backoff,yes,no
+evt-000060,2026-08-17T13:06:44.120000+00:00,inventory-svc,ERROR,org.apache.kafka.clients.consumer.CommitFailedException: Commit cannot be completed since the group has already rebalanced. consumer_lag=128441 topic=inventory.updates group=inventory-svc-g1 rid=req_128679453809,,,,no,no
+evt-000061,2026-08-17T13:57:30.966000+00:00,cart-svc,ERROR,"Redis eviction storm: used_memory at maxmemory, keys evicted continuously on cart-svc replica. SET session failed. rid=req_624401657321",,,,no,no
+evt-000062,2026-08-17T08:43:16.019000+00:00,cart-svc,ERROR,redis.clients.jedis.exceptions.JedisDataException: OOM command not allowed when used memory > 'maxmemory'. evicted_keys=18420 used_memory=2040109465 maxmemory=2040109465 rid=req_153893447730,cache,memory_pressure,scale_up_replicas,yes,no
+evt-000063,2026-08-17T12:37:53.002000+00:00,worker-jobs,ERROR,java.io.IOException: No space left on device writing /var/log/worker/jobs.log disk_used_pct=97 mount=/var host=ip-10-0-4-193 rid=req_741199309488,,,,no,no
+evt-000064,2026-08-17T09:38:33.558000+00:00,payments-gw,ERROR,com.stripe.exception.RateLimitError: HTTP 429 Too Many Requests from api.stripe.com retry-after=12 request-id=req_stripe_6cac028c rid=req_548433258112,payments,rate_limited,request_quota_increase,yes,no
+evt-000065,2026-08-17T12:21:24.538000+00:00,checkout-api,ERROR,"org.postgresql.util.PSQLException: FATAL: remaining connection slots are reserved for non-replication superuser connections datasource=checkout-db pool=HikariPool-1 active=50 idle=0 awaiting=24 rid=req_144103226328
+    at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:180)
+    at com.lyzr.checkout.OrderRepo.insert(OrderRepo.java:88)",,,,no,no
+evt-000066,2026-08-17T12:59:12.456000+00:00,notify-svc,WARN,deprecated API usage endpoint=/v1/orders/legacy caller=mobile-ios rid=req_833009077155 — still served,,,,no,yes
+evt-000067,2026-08-17T09:44:46.430000+00:00,api-gateway,WARN,retry succeeded on attempt=2 op=fetch-profile rid=req_443782576388 elapsed_ms=40,,,,no,yes
+evt-000068,2026-08-17T10:49:31.472000+00:00,worker-jobs,INFO,cache HIT key=session:0e614bcd ttl=300 rid=req_693389003818,,,,no,yes
+evt-000069,2026-08-17T13:10:24.430000+00:00,payments-gw,ERROR,"PaymentProcessorException: POST https://api.stripe.com/v1/charges → HTTP 504 Gateway Timeout after 15000ms charge_id=ch_pending rid=req_655575571743
+    at com.lyzr.pay.StripeClient.charge(StripeClient.java:201)",,,,no,no
+evt-000070,2026-08-17T11:26:09.384000+00:00,auth-svc,ERROR,"com.lyzr.auth.JwtException: JWT expired at 2026-08-17T12:00:00Z, current time 2026-08-17T14:22:01Z. Also failed to fetch JWKS from https://idp.internal/.well-known/jwks.json status=401 invalid_client rid=req_149331597922
+    at com.lyzr.auth.TokenVerifier.verify(TokenVerifier.java:64)",,,,no,no
+evt-000071,2026-08-17T13:17:49.002000+00:00,inventory-svc,ERROR,org.apache.kafka.clients.consumer.CommitFailedException: Commit cannot be completed since the group has already rebalanced. consumer_lag=128441 topic=inventory.updates group=inventory-svc-g1 rid=req_822553296534,,,,no,no
+evt-000072,2026-08-17T12:32:59.865000+00:00,inventory-svc,ERROR,kafka consumer lag=120000 on inventory.updates (group inventory-svc-g1); offset commit failed after rebalance. rid=req_062173968482,,,,no,no
+evt-000073,2026-08-17T11:12:06.305000+00:00,api-gateway,INFO,metrics scrape /metrics 200 bytes=2048 rid=req_024462084974,,,,no,yes
+evt-000074,2026-08-17T12:09:53.116000+00:00,worker-jobs,ERROR,filesystem /var at 96% on worker-jobs; log rotation failed: ENOSPC (no space left on device) rid=req_876610350084,,,,no,no
+evt-000075,2026-08-17T11:13:17.567000+00:00,payments-gw,ERROR,"PaymentProcessorException: POST https://api.stripe.com/v1/charges → HTTP 504 Gateway Timeout after 15000ms charge_id=ch_pending rid=req_611813124945
+    at com.lyzr.pay.StripeClient.charge(StripeClient.java:201)",,,,no,no
+evt-000076,2026-08-17T08:45:00.380000+00:00,auth-svc,ERROR,"com.lyzr.auth.JwtException: JWT expired at 2026-08-17T12:00:00Z, current time 2026-08-17T14:22:01Z. Also failed to fetch JWKS from https://idp.internal/.well-known/jwks.json status=401 invalid_client rid=req_958460509985
+    at com.lyzr.auth.TokenVerifier.verify(TokenVerifier.java:64)",,,,no,no
+evt-000077,2026-08-17T10:09:17.885000+00:00,auth-svc,WARN,retry succeeded on attempt=2 op=fetch-profile rid=req_856217530058 elapsed_ms=40,,,,no,yes
+evt-000078,2026-08-17T11:38:42.833000+00:00,auth-svc,INFO,connection pool stats active=3 idle=12 waiters=0 rid=req_179777594736,,,,no,yes
+evt-000079,2026-08-17T08:06:41.587000+00:00,payments-gw,WARN,retry succeeded on attempt=2 op=fetch-profile rid=req_956222369014 elapsed_ms=40,,,,no,yes
+evt-000080,2026-08-17T13:58:58.385000+00:00,worker-jobs,ERROR,java.io.IOException: No space left on device writing /var/log/worker/jobs.log disk_used_pct=97 mount=/var host=ip-10-0-6-4 rid=req_593706204534,,,,no,no
+evt-000081,2026-08-17T11:54:30.322000+00:00,inventory-svc,ERROR,org.apache.kafka.clients.consumer.CommitFailedException: Commit cannot be completed since the group has already rebalanced. consumer_lag=128441 topic=inventory.updates group=inventory-svc-g1 rid=req_111225019785,,,,no,no
+evt-000082,2026-08-17T11:10:55.952000+00:00,payments-gw,ERROR,payments-gw: downstream payment-processor timed out after 15000ms (gateway timeout). No charge confirmation received. rid=req_480310688331,payments,downstream_timeout,retry_with_backoff,yes,no
+evt-000083,2026-08-17T12:57:24.230000+00:00,inventory-svc,WARN,deprecated API usage endpoint=/v1/orders/legacy caller=mobile-ios rid=req_870967089400 — still served,,,,no,yes
+evt-000084,2026-08-17T13:39:14.576000+00:00,inventory-svc,WARN,retry succeeded on attempt=2 op=fetch-profile rid=req_345561148277 elapsed_ms=40,,,,no,yes
+evt-000085,2026-08-17T09:00:01.195000+00:00,payments-gw,ERROR,"PaymentProcessorException: POST https://api.stripe.com/v1/charges → HTTP 504 Gateway Timeout after 15000ms charge_id=ch_pending rid=req_420224613020
+    at com.lyzr.pay.StripeClient.charge(StripeClient.java:201)",,,,no,no
+evt-000086,2026-08-17T11:54:26.587000+00:00,api-gateway,INFO,metrics scrape /metrics 200 bytes=2048 rid=req_502591667934,,,,no,yes
+evt-000087,2026-08-17T11:34:45.517000+00:00,inventory-svc,ERROR,org.apache.kafka.clients.consumer.CommitFailedException: Commit cannot be completed since the group has already rebalanced. consumer_lag=128441 topic=inventory.updates group=inventory-svc-g1 rid=req_968509798216,,,,no,no
+evt-000088,2026-08-17T09:12:03.525000+00:00,worker-jobs,ERROR,java.io.IOException: No space left on device writing /var/log/worker/jobs.log disk_used_pct=97 mount=/var host=ip-10-0-1-120 rid=req_988233069447,,,,no,no
+evt-000089,2026-08-17T11:48:26.556000+00:00,cart-svc,ERROR,redis.clients.jedis.exceptions.JedisDataException: OOM command not allowed when used memory > 'maxmemory'. evicted_keys=18420 used_memory=2040109465 maxmemory=2040109465 rid=req_526554116458,,,,no,no
+evt-000090,2026-08-17T13:46:11.157000+00:00,worker-jobs,ERROR,java.io.IOException: No space left on device writing /var/log/worker/jobs.log disk_used_pct=97 mount=/var host=ip-10-0-7-186 rid=req_090510022021,,,,no,no
+evt-000091,2026-08-17T12:21:20.646000+00:00,worker-jobs,ERROR,java.io.IOException: No space left on device writing /var/log/worker/jobs.log disk_used_pct=97 mount=/var host=ip-10-0-8-182 rid=req_894807246970,infrastructure,disk_full,expand_volume,yes,no
+evt-000092,2026-08-17T09:57:35.980000+00:00,auth-svc,INFO,login success user_hash=6c307511 method=password rid=req_008028583755,,,,no,yes
+evt-000093,2026-08-17T08:49:21.444000+00:00,worker-jobs,INFO,liveness probe passed kube_probe=http host=ip-10-0-5-62 rid=req_596452343376,,,,no,yes
+evt-000094,2026-08-17T09:40:30.938000+00:00,auth-svc,ERROR,"com.lyzr.auth.JwtException: JWT expired at 2026-08-17T12:00:00Z, current time 2026-08-17T14:22:01Z. Also failed to fetch JWKS from https://idp.internal/.well-known/jwks.json status=401 invalid_client rid=req_389961450482
+    at com.lyzr.auth.TokenVerifier.verify(TokenVerifier.java:64)",,,,no,no
+evt-000095,2026-08-17T13:54:59.309000+00:00,payments-gw,ERROR,payments-gw: downstream payment-processor timed out after 15000ms (gateway timeout). No charge confirmation received. rid=req_001960730480,,,,no,no
+evt-000096,2026-08-17T13:44:26.236000+00:00,inventory-svc,ERROR,org.apache.kafka.clients.consumer.CommitFailedException: Commit cannot be completed since the group has already rebalanced. consumer_lag=128441 topic=inventory.updates group=inventory-svc-g1 rid=req_737952673289,,,,no,no
+evt-000097,2026-08-17T08:26:26.047000+00:00,checkout-api,ERROR,"java.lang.NullPointerException: Cannot invoke ""Cart.getItems()"" because ""cart"" is null at com.lyzr.checkout.CartService.addItem(CartService.java:41) deploy=checkout-api:1.18.0 rid=req_633710873349
+    at com.lyzr.checkout.CheckoutController.post(CheckoutController.java:22)",,,,no,no
+evt-000098,2026-08-17T12:49:42.220000+00:00,api-gateway,INFO,scheduled job completed job=session-cleanup rows=12 duration_ms=88 rid=req_154917689778,,,,no,yes
+evt-000099,2026-08-17T09:32:05.606000+00:00,payments-gw,ERROR,"PaymentProcessorException: POST https://api.stripe.com/v1/charges → HTTP 504 Gateway Timeout after 15000ms charge_id=ch_pending rid=req_687732369667
+    at com.lyzr.pay.StripeClient.charge(StripeClient.java:201)",,,,no,no
+evt-000100,2026-08-17T13:38:42.389000+00:00,checkout-api,ERROR,"java.lang.NullPointerException: Cannot invoke ""Cart.getItems()"" because ""cart"" is null at com.lyzr.checkout.CartService.addItem(CartService.java:41) deploy=checkout-api:1.18.0 rid=req_005603463447
+    at com.lyzr.checkout.CheckoutController.post(CheckoutController.java:22)",,,,no,no
+evt-000101,2026-08-17T10:11:39.511000+00:00,cart-svc,ERROR,"Redis eviction storm: used_memory at maxmemory, keys evicted continuously on cart-svc replica. SET session failed. rid=req_986913913003",,,,no,no
+evt-000102,2026-08-17T11:12:24.559000+00:00,worker-jobs,ERROR,java.io.IOException: No space left on device writing /var/log/worker/jobs.log disk_used_pct=97 mount=/var host=ip-10-0-3-15 rid=req_690017009256,infrastructure,disk_full,expand_volume,yes,no
+evt-000103,2026-08-17T13:45:53.310000+00:00,worker-jobs,ERROR,java.io.IOException: No space left on device writing /var/log/worker/jobs.log disk_used_pct=97 mount=/var host=ip-10-0-8-39 rid=req_321253613135,,,,no,no
+evt-000104,2026-08-17T11:36:45.080000+00:00,payments-gw,ERROR,payments-gw: downstream payment-processor timed out after 15000ms (gateway timeout). No charge confirmation received. rid=req_262632514901,,,,no,no
+evt-000105,2026-08-17T09:15:04.005000+00:00,inventory-svc,ERROR,org.apache.kafka.clients.consumer.CommitFailedException: Commit cannot be completed since the group has already rebalanced. consumer_lag=128441 topic=inventory.updates group=inventory-svc-g1 rid=req_107599629988,,,,no,no
+evt-000106,2026-08-17T08:02:50.965000+00:00,checkout-api,ERROR,"java.lang.NullPointerException: Cannot invoke ""Cart.getItems()"" because ""cart"" is null at com.lyzr.checkout.CartService.addItem(CartService.java:41) deploy=checkout-api:1.18.0 rid=req_428378557598
+    at com.lyzr.checkout.CheckoutController.post(CheckoutController.java:22)",,,,no,no
+evt-000107,2026-08-17T13:44:04.623000+00:00,inventory-svc,INFO,GET /health z=ok status=200 latency_ms=4 host=ip-10-0-2-11 rid=req_968249335878,,,,no,yes
+evt-000108,2026-08-17T13:18:59.968000+00:00,auth-svc,INFO,login success user_hash=0ff0a55c method=password rid=req_457267663034,,,,no,yes
+evt-000109,2026-08-17T09:37:57.754000+00:00,payments-gw,INFO,GET /health z=ok status=200 latency_ms=4 host=ip-10-0-7-10 rid=req_880366101353,,,,no,yes
+evt-000110,2026-08-17T10:50:20.351000+00:00,worker-jobs,ERROR,java.io.IOException: No space left on device writing /var/log/worker/jobs.log disk_used_pct=97 mount=/var host=ip-10-0-3-93 rid=req_456535405107,,,,no,no
+evt-000111,2026-08-17T09:09:13.759000+00:00,cart-svc,WARN,retry succeeded on attempt=2 op=fetch-profile rid=req_354716422315 elapsed_ms=40,,,,no,yes
+evt-000112,2026-08-17T10:54:53.936000+00:00,payments-gw,ERROR,Stripe RateLimitError 429 on /v1/payment_intents; quota exceeded for live mode. rid=req_549252495040,,,,no,no
+evt-000113,2026-08-17T08:47:30.449000+00:00,inventory-svc,ERROR,org.apache.kafka.clients.consumer.CommitFailedException: Commit cannot be completed since the group has already rebalanced. consumer_lag=128441 topic=inventory.updates group=inventory-svc-g1 rid=req_327480654732,,,,no,no
+evt-000114,2026-08-17T09:49:03.820000+00:00,auth-svc,ERROR,OAuth token rejected: invalid_client — client secret no longer accepted by idp.internal. JWKS refresh failed with 401. rid=req_843796490407,auth,expired_credentials,rotate_credentials,yes,no
+evt-000115,2026-08-17T13:37:31.134000+00:00,checkout-api,ERROR,"Could not obtain JDBC connection from pool after 30000ms: HikariPool-1 - Connection is not available, request timed out after 30000ms (checkout-db, active=50). rid=req_973835060712",database,connection_pool_exhaustion,increase_db_pool,yes,no
+evt-000116,2026-08-17T08:58:25.138000+00:00,worker-jobs,ERROR,filesystem /var at 96% on worker-jobs; log rotation failed: ENOSPC (no space left on device) rid=req_791333078722,,,,no,no
+evt-000117,2026-08-17T13:46:24.781000+00:00,worker-jobs,ERROR,filesystem /var at 96% on worker-jobs; log rotation failed: ENOSPC (no space left on device) rid=req_170974316189,,,,no,no
+evt-000118,2026-08-17T08:35:27.563000+00:00,checkout-api,ERROR,"java.lang.NullPointerException: Cannot invoke ""Cart.getItems()"" because ""cart"" is null at com.lyzr.checkout.CartService.addItem(CartService.java:41) deploy=checkout-api:1.18.0 rid=req_750805437251
+    at com.lyzr.checkout.CheckoutController.post(CheckoutController.java:22)",,,,no,no
+evt-000119,2026-08-17T11:45:41.055000+00:00,auth-svc,WARN,deprecated API usage endpoint=/v1/orders/legacy caller=mobile-ios rid=req_850275468961 — still served,,,,no,yes
+evt-000120,2026-08-17T13:08:06.114000+00:00,checkout-api,ERROR,"org.postgresql.util.PSQLException: FATAL: remaining connection slots are reserved for non-replication superuser connections datasource=checkout-db pool=HikariPool-1 active=50 idle=0 awaiting=24 rid=req_830950879320
+    at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:180)
+    at com.lyzr.checkout.OrderRepo.insert(OrderRepo.java:88)",,,,no,no
+evt-000121,2026-08-17T10:11:36.869000+00:00,payments-gw,ERROR,com.stripe.exception.RateLimitError: HTTP 429 Too Many Requests from api.stripe.com retry-after=12 request-id=req_stripe_605fb1eb rid=req_327058399256,,,,no,no
+evt-000122,2026-08-17T09:06:32.048000+00:00,cart-svc,ERROR,"Redis eviction storm: used_memory at maxmemory, keys evicted continuously on cart-svc replica. SET session failed. rid=req_122076949651",cache,memory_pressure,scale_up_replicas,yes,no
+evt-000123,2026-08-17T10:13:12.528000+00:00,payments-gw,ERROR,"PaymentProcessorException: POST https://api.stripe.com/v1/charges → HTTP 504 Gateway Timeout after 15000ms charge_id=ch_pending rid=req_377309355122
+    at com.lyzr.pay.StripeClient.charge(StripeClient.java:201)",,,,no,no
+evt-000124,2026-08-17T13:44:39.060000+00:00,api-gateway,INFO,metrics scrape /metrics 200 bytes=2048 rid=req_022926902939,,,,no,yes
+evt-000125,2026-08-17T12:00:44.034000+00:00,payments-gw,INFO,cache HIT key=session:a5769411 ttl=300 rid=req_105777520189,,,,no,yes
+evt-000126,2026-08-17T10:52:56.641000+00:00,api-gateway,INFO,GET /health z=ok status=200 latency_ms=4 host=ip-10-0-9-101 rid=req_088690373106,,,,no,yes
+evt-000127,2026-08-17T13:48:58.031000+00:00,inventory-svc,ERROR,org.apache.kafka.clients.consumer.CommitFailedException: Commit cannot be completed since the group has already rebalanced. consumer_lag=128441 topic=inventory.updates group=inventory-svc-g1 rid=req_290240022418,,,,no,no
+evt-000128,2026-08-17T12:59:57.934000+00:00,auth-svc,ERROR,OAuth token rejected: invalid_client — client secret no longer accepted by idp.internal. JWKS refresh failed with 401. rid=req_498874133330,,,,no,no
+evt-000129,2026-08-17T12:10:03.632000+00:00,cart-svc,ERROR,redis.clients.jedis.exceptions.JedisDataException: OOM command not allowed when used memory > 'maxmemory'. evicted_keys=18420 used_memory=2040109465 maxmemory=2040109465 rid=req_671684091094,,,,no,no
+evt-000130,2026-08-17T11:14:57.882000+00:00,worker-jobs,ERROR,filesystem /var at 96% on worker-jobs; log rotation failed: ENOSPC (no space left on device) rid=req_522023341897,infrastructure,disk_full,expand_volume,yes,no
+evt-000131,2026-08-17T13:02:03.467000+00:00,checkout-api,ERROR,"org.postgresql.util.PSQLException: FATAL: remaining connection slots are reserved for non-replication superuser connections datasource=checkout-db pool=HikariPool-1 active=50 idle=0 awaiting=24 rid=req_442184404040
+    at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:180)
+    at com.lyzr.checkout.OrderRepo.insert(OrderRepo.java:88)",,,,no,no
+evt-000132,2026-08-17T11:44:47.940000+00:00,cart-svc,ERROR,"Redis eviction storm: used_memory at maxmemory, keys evicted continuously on cart-svc replica. SET session failed. rid=req_294517656722",,,,no,no
+evt-000133,2026-08-17T12:07:37.650000+00:00,api-gateway,INFO,GET /api/v1/cart status=200 bytes=512 rid=req_257076632102 ua=okhttp,,,,no,yes
+evt-000134,2026-08-17T13:45:22.275000+00:00,auth-svc,ERROR,"com.lyzr.auth.JwtException: JWT expired at 2026-08-17T12:00:00Z, current time 2026-08-17T14:22:01Z. Also failed to fetch JWKS from https://idp.internal/.well-known/jwks.json status=401 invalid_client rid=req_911916461585
+    at com.lyzr.auth.TokenVerifier.verify(TokenVerifier.java:64)",,,,no,no
+evt-000135,2026-08-17T13:49:14.810000+00:00,inventory-svc,ERROR,org.apache.kafka.clients.consumer.CommitFailedException: Commit cannot be completed since the group has already rebalanced. consumer_lag=128441 topic=inventory.updates group=inventory-svc-g1 rid=req_044870080236,streaming,consumer_lag,restart_consumer,yes,no
+evt-000136,2026-08-17T10:02:42.065000+00:00,auth-svc,INFO,login success user_hash=847fd9b4 method=password rid=req_989724103585,,,,no,yes
+evt-000137,2026-08-17T08:11:23.989000+00:00,api-gateway,INFO,scheduled job completed job=session-cleanup rows=12 duration_ms=88 rid=req_703126944073,,,,no,yes
+evt-000138,2026-08-17T11:47:22.418000+00:00,inventory-svc,ERROR,kafka consumer lag=120000 on inventory.updates (group inventory-svc-g1); offset commit failed after rebalance. rid=req_382133076827,,,,no,no
+evt-000139,2026-08-17T08:34:35.814000+00:00,payments-gw,ERROR,com.stripe.exception.RateLimitError: HTTP 429 Too Many Requests from api.stripe.com retry-after=12 request-id=req_stripe_f8ded777 rid=req_854135455024,,,,no,no
+evt-000140,2026-08-17T12:57:59.184000+00:00,inventory-svc,ERROR,kafka consumer lag=120000 on inventory.updates (group inventory-svc-g1); offset commit failed after rebalance. rid=req_432872000659,,,,no,no
+evt-000141,2026-08-17T12:44:56.988000+00:00,api-gateway,INFO,GET /api/v1/cart status=200 bytes=512 rid=req_914362352264 ua=okhttp,,,,no,yes
+evt-000142,2026-08-17T11:28:05.842000+00:00,inventory-svc,WARN,deprecated API usage endpoint=/v1/orders/legacy caller=mobile-ios rid=req_135448546713 — still served,,,,no,yes
+evt-000143,2026-08-17T10:19:47.202000+00:00,notify-svc,WARN,retry succeeded on attempt=2 op=fetch-profile rid=req_800371878921 elapsed_ms=40,,,,no,yes
+evt-000144,2026-08-17T11:08:37.998000+00:00,checkout-api,ERROR,"java.lang.NullPointerException: Cannot invoke ""Cart.getItems()"" because ""cart"" is null at com.lyzr.checkout.CartService.addItem(CartService.java:41) deploy=checkout-api:1.18.0 rid=req_225333063288
+    at com.lyzr.checkout.CheckoutController.post(CheckoutController.java:22)",,,,no,no
+evt-000145,2026-08-17T08:22:43.778000+00:00,auth-svc,ERROR,OAuth token rejected: invalid_client — client secret no longer accepted by idp.internal. JWKS refresh failed with 401. rid=req_127013839735,,,,no,no
+evt-000146,2026-08-17T09:53:08.601000+00:00,checkout-api,ERROR,TypeError: Cannot read properties of undefined (reading 'items') in checkout CartService.addItem after deploy checkout-api:1.18.0 rid=req_308918034515,,,,no,no
+evt-000147,2026-08-17T09:13:09.320000+00:00,payments-gw,ERROR,payments-gw: downstream payment-processor timed out after 15000ms (gateway timeout). No charge confirmation received. rid=req_894094197579,,,,no,no
+evt-000148,2026-08-17T13:18:15.679000+00:00,api-gateway,WARN,retry succeeded on attempt=2 op=fetch-profile rid=req_276098308926 elapsed_ms=40,,,,no,yes
+evt-000149,2026-08-17T12:03:05.089000+00:00,worker-jobs,ERROR,filesystem /var at 96% on worker-jobs; log rotation failed: ENOSPC (no space left on device) rid=req_146555611783,,,,no,no
+evt-000150,2026-08-17T10:55:20.686000+00:00,worker-jobs,INFO,scheduled job completed job=session-cleanup rows=12 duration_ms=88 rid=req_102946308354,,,,no,yes
+evt-000151,2026-08-17T10:45:12.626000+00:00,cart-svc,INFO,liveness probe passed kube_probe=http host=ip-10-0-9-184 rid=req_310824752082,,,,no,yes
+evt-000152,2026-08-17T11:21:28.478000+00:00,auth-svc,ERROR,"com.lyzr.auth.JwtException: JWT expired at 2026-08-17T12:00:00Z, current time 2026-08-17T14:22:01Z. Also failed to fetch JWKS from https://idp.internal/.well-known/jwks.json status=401 invalid_client rid=req_544560505739
+    at com.lyzr.auth.TokenVerifier.verify(TokenVerifier.java:64)",,,,no,no
+evt-000153,2026-08-17T11:35:29.014000+00:00,api-gateway,INFO,GET /api/v1/cart status=200 bytes=512 rid=req_797473738038 ua=okhttp,,,,no,yes
+evt-000154,2026-08-17T10:29:19.425000+00:00,auth-svc,INFO,cache HIT key=session:276aa6ce ttl=300 rid=req_917609925971,,,,no,yes
+evt-000155,2026-08-17T10:14:35.730000+00:00,payments-gw,ERROR,Stripe RateLimitError 429 on /v1/payment_intents; quota exceeded for live mode. rid=req_748122047461,,,,no,no
+evt-000156,2026-08-17T10:59:06.953000+00:00,inventory-svc,ERROR,kafka consumer lag=120000 on inventory.updates (group inventory-svc-g1); offset commit failed after rebalance. rid=req_568970398714,,,,no,no
+evt-000157,2026-08-17T10:26:46.750000+00:00,auth-svc,ERROR,"com.lyzr.auth.JwtException: JWT expired at 2026-08-17T12:00:00Z, current time 2026-08-17T14:22:01Z. Also failed to fetch JWKS from https://idp.internal/.well-known/jwks.json status=401 invalid_client rid=req_176142409609
+    at com.lyzr.auth.TokenVerifier.verify(TokenVerifier.java:64)",,,,no,no
+evt-000158,2026-08-17T10:32:12.255000+00:00,inventory-svc,ERROR,kafka consumer lag=120000 on inventory.updates (group inventory-svc-g1); offset commit failed after rebalance. rid=req_409615173560,streaming,consumer_lag,restart_consumer,yes,no
+evt-000159,2026-08-17T09:08:05.291000+00:00,payments-gw,ERROR,"PaymentProcessorException: POST https://api.stripe.com/v1/charges → HTTP 504 Gateway Timeout after 15000ms charge_id=ch_pending rid=req_607184732581
+    at com.lyzr.pay.StripeClient.charge(StripeClient.java:201)",payments,downstream_timeout,retry_with_backoff,yes,no
+evt-000160,2026-08-17T08:20:22.935000+00:00,worker-jobs,ERROR,filesystem /var at 96% on worker-jobs; log rotation failed: ENOSPC (no space left on device) rid=req_353421026328,,,,no,no
+evt-000161,2026-08-17T10:10:59.177000+00:00,auth-svc,INFO,scheduled job completed job=session-cleanup rows=12 duration_ms=88 rid=req_841588491630,,,,no,yes
+evt-000162,2026-08-17T13:10:06.063000+00:00,auth-svc,ERROR,"com.lyzr.auth.JwtException: JWT expired at 2026-08-17T12:00:00Z, current time 2026-08-17T14:22:01Z. Also failed to fetch JWKS from https://idp.internal/.well-known/jwks.json status=401 invalid_client rid=req_554461281286
+    at com.lyzr.auth.TokenVerifier.verify(TokenVerifier.java:64)",,,,no,no
+evt-000163,2026-08-17T10:07:28.946000+00:00,api-gateway,INFO,GET /api/v1/cart status=200 bytes=512 rid=req_774331514343 ua=okhttp,,,,no,yes
+evt-000164,2026-08-17T10:33:39.506000+00:00,payments-gw,ERROR,com.stripe.exception.RateLimitError: HTTP 429 Too Many Requests from api.stripe.com retry-after=12 request-id=req_stripe_95560a2d rid=req_237257122934,,,,no,no
+evt-000165,2026-08-17T13:02:12.299000+00:00,checkout-api,WARN,deprecated API usage endpoint=/v1/orders/legacy caller=mobile-ios rid=req_587156468494 — still served,,,,no,yes
+evt-000166,2026-08-17T13:06:34.551000+00:00,api-gateway,INFO,cache HIT key=session:24933b83 ttl=300 rid=req_505272201394,,,,no,yes
+evt-000167,2026-08-17T12:54:47.855000+00:00,checkout-api,ERROR,"Could not obtain JDBC connection from pool after 30000ms: HikariPool-1 - Connection is not available, request timed out after 30000ms (checkout-db, active=50). rid=req_168094563260",database,connection_pool_exhaustion,increase_db_pool,yes,no
+evt-000168,2026-08-17T11:44:30.478000+00:00,api-gateway,INFO,GET /api/v1/cart status=200 bytes=512 rid=req_103484341332 ua=okhttp,,,,no,yes
+evt-000169,2026-08-17T13:58:06.429000+00:00,cart-svc,ERROR,redis.clients.jedis.exceptions.JedisDataException: OOM command not allowed when used memory > 'maxmemory'. evicted_keys=18420 used_memory=2040109465 maxmemory=2040109465 rid=req_193918137066,,,,no,no
+evt-000170,2026-08-17T10:20:30.735000+00:00,checkout-api,ERROR,"org.postgresql.util.PSQLException: FATAL: remaining connection slots are reserved for non-replication superuser connections datasource=checkout-db pool=HikariPool-1 active=50 idle=0 awaiting=24 rid=req_123732913451
+    at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:180)
+    at com.lyzr.checkout.OrderRepo.insert(OrderRepo.java:88)",,,,no,no
+evt-000171,2026-08-17T08:40:35.967000+00:00,checkout-api,ERROR,"Could not obtain JDBC connection from pool after 30000ms: HikariPool-1 - Connection is not available, request timed out after 30000ms (checkout-db, active=50). rid=req_596525278420",,,,no,no
+evt-000172,2026-08-17T10:49:31.230000+00:00,auth-svc,INFO,login success user_hash=55cee5db method=password rid=req_681323293047,,,,no,yes
+evt-000173,2026-08-17T09:45:28.408000+00:00,auth-svc,INFO,login success user_hash=3a43b2ba method=password rid=req_961193689894,,,,no,yes
+evt-000174,2026-08-17T12:13:45.683000+00:00,api-gateway,INFO,GET /api/v1/cart status=200 bytes=512 rid=req_610101042340 ua=okhttp,,,,no,yes
+evt-000175,2026-08-17T10:31:55.828000+00:00,checkout-api,INFO,cache HIT key=session:6b65a6a4 ttl=300 rid=req_217158893990,,,,no,yes
+evt-000176,2026-08-17T13:19:40.446000+00:00,api-gateway,INFO,metrics scrape /metrics 200 bytes=2048 rid=req_192226710924,,,,no,yes
+evt-000177,2026-08-17T11:22:22.070000+00:00,auth-svc,INFO,scheduled job completed job=session-cleanup rows=12 duration_ms=88 rid=req_861424120992,,,,no,yes
+evt-000178,2026-08-17T12:00:10.069000+00:00,worker-jobs,INFO,liveness probe passed kube_probe=http host=ip-10-0-6-42 rid=req_621715610769,,,,no,yes
+evt-000179,2026-08-17T13:03:47.376000+00:00,cart-svc,INFO,liveness probe passed kube_probe=http host=ip-10-0-2-93 rid=req_722219066762,,,,no,yes
+evt-000180,2026-08-17T13:54:55.382000+00:00,cart-svc,INFO,cache HIT key=session:b09b2a5c ttl=300 rid=req_596695139934,,,,no,yes
+evt-000181,2026-08-17T09:53:14.574000+00:00,checkout-api,ERROR,"org.postgresql.util.PSQLException: FATAL: remaining connection slots are reserved for non-replication superuser connections datasource=checkout-db pool=HikariPool-1 active=50 idle=0 awaiting=24 rid=req_852558822963
+    at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:180)
+    at com.lyzr.checkout.OrderRepo.insert(OrderRepo.java:88)",,,,no,no
+evt-000182,2026-08-17T09:13:20.270000+00:00,checkout-api,INFO,cache HIT key=session:8dfa6a56 ttl=300 rid=req_900516615473,,,,no,yes
+evt-000183,2026-08-17T08:22:24.460000+00:00,api-gateway,INFO,metrics scrape /metrics 200 bytes=2048 rid=req_940500636392,,,,no,yes
+evt-000184,2026-08-17T11:10:29.573000+00:00,worker-jobs,ERROR,java.io.IOException: No space left on device writing /var/log/worker/jobs.log disk_used_pct=97 mount=/var host=ip-10-0-6-126 rid=req_328814478413,,,,no,no
+evt-000185,2026-08-17T12:59:14.853000+00:00,api-gateway,INFO,GET /health z=ok status=200 latency_ms=4 host=ip-10-0-5-107 rid=req_823247811948,,,,no,yes
+evt-000186,2026-08-17T08:33:17.570000+00:00,auth-svc,ERROR,"com.lyzr.auth.JwtException: JWT expired at 2026-08-17T12:00:00Z, current time 2026-08-17T14:22:01Z. Also failed to fetch JWKS from https://idp.internal/.well-known/jwks.json status=401 invalid_client rid=req_574066241127
+    at com.lyzr.auth.TokenVerifier.verify(TokenVerifier.java:64)",,,,no,no
+evt-000187,2026-08-17T13:52:53.055000+00:00,checkout-api,ERROR,"java.lang.NullPointerException: Cannot invoke ""Cart.getItems()"" because ""cart"" is null at com.lyzr.checkout.CartService.addItem(CartService.java:41) deploy=checkout-api:1.18.0 rid=req_224633873429
+    at com.lyzr.checkout.CheckoutController.post(CheckoutController.java:22)",,,,no,no
+evt-000188,2026-08-17T13:21:00.186000+00:00,payments-gw,ERROR,com.stripe.exception.RateLimitError: HTTP 429 Too Many Requests from api.stripe.com retry-after=12 request-id=req_stripe_58321ee4 rid=req_513033733961,,,,no,no
+evt-000189,2026-08-17T09:31:52.750000+00:00,payments-gw,ERROR,"PaymentProcessorException: POST https://api.stripe.com/v1/charges → HTTP 504 Gateway Timeout after 15000ms charge_id=ch_pending rid=req_372308581268
+    at com.lyzr.pay.StripeClient.charge(StripeClient.java:201)",,,,no,no
+evt-000190,2026-08-17T11:42:18.194000+00:00,worker-jobs,INFO,connection pool stats active=3 idle=12 waiters=0 rid=req_593625626938,,,,no,yes
+evt-000191,2026-08-17T12:54:35.897000+00:00,api-gateway,INFO,metrics scrape /metrics 200 bytes=2048 rid=req_458476939238,,,,no,yes
+evt-000192,2026-08-17T11:27:55.173000+00:00,checkout-api,ERROR,"Could not obtain JDBC connection from pool after 30000ms: HikariPool-1 - Connection is not available, request timed out after 30000ms (checkout-db, active=50). rid=req_794932731407",,,,no,no
+evt-000193,2026-08-17T10:51:18.446000+00:00,inventory-svc,INFO,connection pool stats active=3 idle=12 waiters=0 rid=req_116128430402,,,,no,yes
+evt-000194,2026-08-17T13:20:14.221000+00:00,payments-gw,INFO,connection pool stats active=3 idle=12 waiters=0 rid=req_621855335832,,,,no,yes
+evt-000195,2026-08-17T10:11:41.750000+00:00,checkout-api,ERROR,TypeError: Cannot read properties of undefined (reading 'items') in checkout CartService.addItem after deploy checkout-api:1.18.0 rid=req_412235425357,application,null_dereference,rollback_deploy,yes,no
+evt-000196,2026-08-17T09:06:42.971000+00:00,api-gateway,INFO,metrics scrape /metrics 200 bytes=2048 rid=req_393611533984,,,,no,yes
+evt-000197,2026-08-17T12:05:57.782000+00:00,cart-svc,ERROR,redis.clients.jedis.exceptions.JedisDataException: OOM command not allowed when used memory > 'maxmemory'. evicted_keys=18420 used_memory=2040109465 maxmemory=2040109465 rid=req_212866382588,,,,no,no
+evt-000198,2026-08-17T13:53:54.073000+00:00,notify-svc,WARN,deprecated API usage endpoint=/v1/orders/legacy caller=mobile-ios rid=req_404425519849 — still served,,,,no,yes
+evt-000199,2026-08-17T12:23:09.990000+00:00,notify-svc,INFO,scheduled job completed job=session-cleanup rows=12 duration_ms=88 rid=req_552035807486,,,,no,yes
+evt-000200,2026-08-17T10:34:29.396000+00:00,api-gateway,INFO,GET /api/v1/cart status=200 bytes=512 rid=req_573481507677 ua=okhttp,,,,no,yes
+evt-000201,2026-08-17T10:17:53.963000+00:00,inventory-svc,INFO,GET /health z=ok status=200 latency_ms=4 host=ip-10-0-3-17 rid=req_526002054624,,,,no,yes
+evt-000202,2026-08-17T10:03:12.880000+00:00,inventory-svc,INFO,connection pool stats active=3 idle=12 waiters=0 rid=req_956689187686,,,,no,yes
+evt-000203,2026-08-17T10:34:41.694000+00:00,api-gateway,WARN,retry succeeded on attempt=2 op=fetch-profile rid=req_237396443949 elapsed_ms=40,,,,no,yes
+evt-000204,2026-08-17T10:02:47.550000+00:00,cart-svc,ERROR,redis.clients.jedis.exceptions.JedisDataException: OOM command not allowed when used memory > 'maxmemory'. evicted_keys=18420 used_memory=2040109465 maxmemory=2040109465 rid=req_836641937792,,,,no,no
+evt-000205,2026-08-17T08:57:48.249000+00:00,notify-svc,INFO,connection pool stats active=3 idle=12 waiters=0 rid=req_881206485371,,,,no,yes
+evt-000206,2026-08-17T12:01:18.564000+00:00,inventory-svc,INFO,scheduled job completed job=session-cleanup rows=12 duration_ms=88 rid=req_000189351213,,,,no,yes
+evt-000207,2026-08-17T08:01:10.399000+00:00,cart-svc,INFO,cache HIT key=session:e7067ef4 ttl=300 rid=req_441800309361,,,,no,yes
+evt-000208,2026-08-17T09:16:02.803000+00:00,worker-jobs,ERROR,java.io.IOException: No space left on device writing /var/log/worker/jobs.log disk_used_pct=97 mount=/var host=ip-10-0-3-161 rid=req_946398753107,,,,no,no
+evt-000209,2026-08-17T11:43:17.184000+00:00,payments-gw,ERROR,"PaymentProcessorException: POST https://api.stripe.com/v1/charges → HTTP 504 Gateway Timeout after 15000ms charge_id=ch_pending rid=req_068694238050
+    at com.lyzr.pay.StripeClient.charge(StripeClient.java:201)",,,,no,no
+evt-000210,2026-08-17T13:59:34.896000+00:00,worker-jobs,ERROR,java.io.IOException: No space left on device writing /var/log/worker/jobs.log disk_used_pct=97 mount=/var host=ip-10-0-1-221 rid=req_792850996614,,,,no,no
+evt-000211,2026-08-17T11:04:19.779000+00:00,checkout-api,WARN,deprecated API usage endpoint=/v1/orders/legacy caller=mobile-ios rid=req_417729190564 — still served,,,,no,yes
+evt-000212,2026-08-17T12:49:43.576000+00:00,payments-gw,ERROR,"PaymentProcessorException: POST https://api.stripe.com/v1/charges → HTTP 504 Gateway Timeout after 15000ms charge_id=ch_pending rid=req_151609147228
+    at com.lyzr.pay.StripeClient.charge(StripeClient.java:201)",,,,no,no
+evt-000213,2026-08-17T13:47:09.396000+00:00,checkout-api,ERROR,TypeError: Cannot read properties of undefined (reading 'items') in checkout CartService.addItem after deploy checkout-api:1.18.0 rid=req_579620455264,application,null_dereference,rollback_deploy,yes,no
+evt-000214,2026-08-17T09:58:38.088000+00:00,checkout-api,ERROR,"org.postgresql.util.PSQLException: FATAL: remaining connection slots are reserved for non-replication superuser connections datasource=checkout-db pool=HikariPool-1 active=50 idle=0 awaiting=24 rid=req_166422547450
+    at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:180)
+    at com.lyzr.checkout.OrderRepo.insert(OrderRepo.java:88)",,,,no,no
+evt-000215,2026-08-17T13:41:39.312000+00:00,checkout-api,ERROR,"org.postgresql.util.PSQLException: FATAL: remaining connection slots are reserved for non-replication superuser connections datasource=checkout-db pool=HikariPool-1 active=50 idle=0 awaiting=24 rid=req_994991488966
+    at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:180)
+    at com.lyzr.checkout.OrderRepo.insert(OrderRepo.java:88)",,,,no,no
+evt-000216,2026-08-17T13:15:37.519000+00:00,checkout-api,INFO,GET /health z=ok status=200 latency_ms=4 host=ip-10-0-6-30 rid=req_317691853029,,,,no,yes
+evt-000217,2026-08-17T11:58:08.001000+00:00,api-gateway,INFO,GET /api/v1/cart status=200 bytes=512 rid=req_126750596909 ua=okhttp,,,,no,yes
+evt-000218,2026-08-17T11:41:57.500000+00:00,inventory-svc,INFO,liveness probe passed kube_probe=http host=ip-10-0-2-65 rid=req_306404422214,,,,no,yes
+evt-000219,2026-08-17T08:42:32.585000+00:00,payments-gw,ERROR,"PaymentProcessorException: POST https://api.stripe.com/v1/charges → HTTP 504 Gateway Timeout after 15000ms charge_id=ch_pending rid=req_353151604213
+    at com.lyzr.pay.StripeClient.charge(StripeClient.java:201)",,,,no,no
+evt-000220,2026-08-17T08:49:48.720000+00:00,inventory-svc,ERROR,kafka consumer lag=120000 on inventory.updates (group inventory-svc-g1); offset commit failed after rebalance. rid=req_771917242252,,,,no,no
+evt-000221,2026-08-17T09:25:58.772000+00:00,api-gateway,INFO,GET /api/v1/cart status=200 bytes=512 rid=req_626813572007 ua=okhttp,,,,no,yes
+evt-000222,2026-08-17T10:33:04.836000+00:00,checkout-api,ERROR,"org.postgresql.util.PSQLException: FATAL: remaining connection slots are reserved for non-replication superuser connections datasource=checkout-db pool=HikariPool-1 active=50 idle=0 awaiting=24 rid=req_635516703300
+    at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:180)
+    at com.lyzr.checkout.OrderRepo.insert(OrderRepo.java:88)",,,,no,no
+evt-000223,2026-08-17T12:56:39.388000+00:00,checkout-api,ERROR,"java.lang.NullPointerException: Cannot invoke ""Cart.getItems()"" because ""cart"" is null at com.lyzr.checkout.CartService.addItem(CartService.java:41) deploy=checkout-api:1.18.0 rid=req_793690222445
+    at com.lyzr.checkout.CheckoutController.post(CheckoutController.java:22)",,,,no,no
+evt-000224,2026-08-17T13:20:53.741000+00:00,cart-svc,ERROR,redis.clients.jedis.exceptions.JedisDataException: OOM command not allowed when used memory > 'maxmemory'. evicted_keys=18420 used_memory=2040109465 maxmemory=2040109465 rid=req_413469894146,,,,no,no
+evt-000225,2026-08-17T10:42:57.581000+00:00,cart-svc,ERROR,redis.clients.jedis.exceptions.JedisDataException: OOM command not allowed when used memory > 'maxmemory'. evicted_keys=18420 used_memory=2040109465 maxmemory=2040109465 rid=req_203991120555,,,,no,no
+evt-000226,2026-08-17T12:07:40.408000+00:00,cart-svc,INFO,connection pool stats active=3 idle=12 waiters=0 rid=req_495768375362,,,,no,yes
+evt-000227,2026-08-17T11:46:36.348000+00:00,api-gateway,INFO,metrics scrape /metrics 200 bytes=2048 rid=req_207805919610,,,,no,yes
+evt-000228,2026-08-17T09:12:56.489000+00:00,payments-gw,ERROR,"PaymentProcessorException: POST https://api.stripe.com/v1/charges → HTTP 504 Gateway Timeout after 15000ms charge_id=ch_pending rid=req_753360527876
+    at com.lyzr.pay.StripeClient.charge(StripeClient.java:201)",,,,no,no
+evt-000229,2026-08-17T09:28:43.577000+00:00,cart-svc,ERROR,redis.clients.jedis.exceptions.JedisDataException: OOM command not allowed when used memory > 'maxmemory'. evicted_keys=18420 used_memory=2040109465 maxmemory=2040109465 rid=req_825253018877,,,,no,no
+evt-000230,2026-08-17T12:29:40.448000+00:00,inventory-svc,INFO,liveness probe passed kube_probe=http host=ip-10-0-9-142 rid=req_445386964769,,,,no,yes
+evt-000231,2026-08-17T11:05:25.226000+00:00,api-gateway,INFO,GET /api/v1/cart status=200 bytes=512 rid=req_646116310824 ua=okhttp,,,,no,yes
+evt-000232,2026-08-17T08:37:34.900000+00:00,auth-svc,INFO,GET /health z=ok status=200 latency_ms=4 host=ip-10-0-6-229 rid=req_588725171936,,,,no,yes
+evt-000233,2026-08-17T08:31:56.593000+00:00,api-gateway,INFO,metrics scrape /metrics 200 bytes=2048 rid=req_535661484746,,,,no,yes
+evt-000234,2026-08-17T09:29:26.987000+00:00,cart-svc,INFO,cache HIT key=session:5e6fea07 ttl=300 rid=req_770796451736,,,,no,yes
+evt-000235,2026-08-17T12:12:08.186000+00:00,api-gateway,INFO,GET /api/v1/cart status=200 bytes=512 rid=req_586788125561 ua=okhttp,,,,no,yes
+evt-000236,2026-08-17T11:25:53.075000+00:00,checkout-api,ERROR,TypeError: Cannot read properties of undefined (reading 'items') in checkout CartService.addItem after deploy checkout-api:1.18.0 rid=req_275917379943,,,,no,no
+evt-000237,2026-08-17T11:25:01.442000+00:00,inventory-svc,ERROR,org.apache.kafka.clients.consumer.CommitFailedException: Commit cannot be completed since the group has already rebalanced. consumer_lag=128441 topic=inventory.updates group=inventory-svc-g1 rid=req_538806010341,,,,no,no
+evt-000238,2026-08-17T13:48:24.238000+00:00,checkout-api,ERROR,"Could not obtain JDBC connection from pool after 30000ms: HikariPool-1 - Connection is not available, request timed out after 30000ms (checkout-db, active=50). rid=req_264513422871",,,,no,no
+evt-000239,2026-08-17T08:42:00.369000+00:00,payments-gw,ERROR,com.stripe.exception.RateLimitError: HTTP 429 Too Many Requests from api.stripe.com retry-after=12 request-id=req_stripe_6bcd5ce7 rid=req_302514631089,,,,no,no
+evt-000240,2026-08-17T09:16:56.099000+00:00,payments-gw,ERROR,"PaymentProcessorException: POST https://api.stripe.com/v1/charges → HTTP 504 Gateway Timeout after 15000ms charge_id=ch_pending rid=req_512139364441
+    at com.lyzr.pay.StripeClient.charge(StripeClient.java:201)",,,,no,no
+evt-000241,2026-08-17T13:29:01.521000+00:00,auth-svc,ERROR,"com.lyzr.auth.JwtException: JWT expired at 2026-08-17T12:00:00Z, current time 2026-08-17T14:22:01Z. Also failed to fetch JWKS from https://idp.internal/.well-known/jwks.json status=401 invalid_client rid=req_611341716290
+    at com.lyzr.auth.TokenVerifier.verify(TokenVerifier.java:64)",,,,no,no
+evt-000242,2026-08-17T08:52:36.536000+00:00,cart-svc,ERROR,redis.clients.jedis.exceptions.JedisDataException: OOM command not allowed when used memory > 'maxmemory'. evicted_keys=18420 used_memory=2040109465 maxmemory=2040109465 rid=req_317730854440,,,,no,no
+evt-000243,2026-08-17T09:28:13.552000+00:00,auth-svc,WARN,deprecated API usage endpoint=/v1/orders/legacy caller=mobile-ios rid=req_690933616150 — still served,,,,no,yes
+evt-000244,2026-08-17T13:02:16.543000+00:00,auth-svc,INFO,login success user_hash=3e493f43 method=password rid=req_761946100998,,,,no,yes
+evt-000245,2026-08-17T12:32:58.611000+00:00,checkout-api,ERROR,"java.lang.NullPointerException: Cannot invoke ""Cart.getItems()"" because ""cart"" is null at com.lyzr.checkout.CartService.addItem(CartService.java:41) deploy=checkout-api:1.18.0 rid=req_460585590540
+    at com.lyzr.checkout.CheckoutController.post(CheckoutController.java:22)",application,null_dereference,rollback_deploy,yes,no
+evt-000246,2026-08-17T13:32:51.891000+00:00,api-gateway,INFO,metrics scrape /metrics 200 bytes=2048 rid=req_580869404959,,,,no,yes
+evt-000247,2026-08-17T12:18:01.712000+00:00,cart-svc,ERROR,redis.clients.jedis.exceptions.JedisDataException: OOM command not allowed when used memory > 'maxmemory'. evicted_keys=18420 used_memory=2040109465 maxmemory=2040109465 rid=req_716034202609,cache,memory_pressure,scale_up_replicas,yes,no
+evt-000248,2026-08-17T08:27:56.583000+00:00,checkout-api,ERROR,"java.lang.NullPointerException: Cannot invoke ""Cart.getItems()"" because ""cart"" is null at com.lyzr.checkout.CartService.addItem(CartService.java:41) deploy=checkout-api:1.18.0 rid=req_472908099011
+    at com.lyzr.checkout.CheckoutController.post(CheckoutController.java:22)",,,,no,no
+evt-000249,2026-08-17T10:51:09.611000+00:00,checkout-api,ERROR,"java.lang.NullPointerException: Cannot invoke ""Cart.getItems()"" because ""cart"" is null at com.lyzr.checkout.CartService.addItem(CartService.java:41) deploy=checkout-api:1.18.0 rid=req_735566206848
+    at com.lyzr.checkout.CheckoutController.post(CheckoutController.java:22)",,,,no,no
+evt-000250,2026-08-17T10:08:27.413000+00:00,checkout-api,INFO,connection pool stats active=3 idle=12 waiters=0 rid=req_562472262434,,,,no,yes
+evt-000251,2026-08-17T12:02:25.359000+00:00,payments-gw,ERROR,Stripe RateLimitError 429 on /v1/payment_intents; quota exceeded for live mode. rid=req_663340157198,payments,rate_limited,request_quota_increase,yes,no
+evt-000252,2026-08-17T13:38:27.793000+00:00,cart-svc,ERROR,redis.clients.jedis.exceptions.JedisDataException: OOM command not allowed when used memory > 'maxmemory'. evicted_keys=18420 used_memory=2040109465 maxmemory=2040109465 rid=req_854578477041,,,,no,no
+evt-000253,2026-08-17T09:16:20.046000+00:00,cart-svc,INFO,GET /health z=ok status=200 latency_ms=4 host=ip-10-0-7-33 rid=req_071501122551,,,,no,yes
+evt-000254,2026-08-17T13:59:00.597000+00:00,api-gateway,INFO,GET /api/v1/cart status=200 bytes=512 rid=req_626594012825 ua=okhttp,,,,no,yes
+evt-000255,2026-08-17T09:08:10.996000+00:00,notify-svc,INFO,scheduled job completed job=session-cleanup rows=12 duration_ms=88 rid=req_290355792387,,,,no,yes
+evt-000256,2026-08-17T08:08:03.992000+00:00,cart-svc,INFO,GET /health z=ok status=200 latency_ms=4 host=ip-10-0-9-218 rid=req_485655080082,,,,no,yes
+evt-000257,2026-08-17T13:57:33.666000+00:00,worker-jobs,INFO,scheduled job completed job=session-cleanup rows=12 duration_ms=88 rid=req_663596288927,,,,no,yes
+evt-000258,2026-08-17T10:55:38.794000+00:00,checkout-api,ERROR,"org.postgresql.util.PSQLException: FATAL: remaining connection slots are reserved for non-replication superuser connections datasource=checkout-db pool=HikariPool-1 active=50 idle=0 awaiting=24 rid=req_765546108478
+    at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:180)
+    at com.lyzr.checkout.OrderRepo.insert(OrderRepo.java:88)",,,,no,no
+evt-000259,2026-08-17T09:18:14.579000+00:00,api-gateway,INFO,metrics scrape /metrics 200 bytes=2048 rid=req_840536690954,,,,no,yes
+evt-000260,2026-08-17T08:05:45.100000+00:00,checkout-api,ERROR,"org.postgresql.util.PSQLException: FATAL: remaining connection slots are reserved for non-replication superuser connections datasource=checkout-db pool=HikariPool-1 active=50 idle=0 awaiting=24 rid=req_618665543456
+    at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:180)
+    at com.lyzr.checkout.OrderRepo.insert(OrderRepo.java:88)",,,,no,no
+evt-000261,2026-08-17T13:40:05.248000+00:00,inventory-svc,ERROR,org.apache.kafka.clients.consumer.CommitFailedException: Commit cannot be completed since the group has already rebalanced. consumer_lag=128441 topic=inventory.updates group=inventory-svc-g1 rid=req_403761153175,,,,no,no
+evt-000262,2026-08-17T08:50:50.412000+00:00,checkout-api,ERROR,"Could not obtain JDBC connection from pool after 30000ms: HikariPool-1 - Connection is not available, request timed out after 30000ms (checkout-db, active=50). rid=req_457962968917",,,,no,no
+evt-000263,2026-08-17T08:55:58.692000+00:00,auth-svc,INFO,GET /health z=ok status=200 latency_ms=4 host=ip-10-0-4-39 rid=req_811856239313,,,,no,yes
+evt-000264,2026-08-17T13:48:16.178000+00:00,cart-svc,ERROR,redis.clients.jedis.exceptions.JedisDataException: OOM command not allowed when used memory > 'maxmemory'. evicted_keys=18420 used_memory=2040109465 maxmemory=2040109465 rid=req_320156188169,,,,no,no
+evt-000265,2026-08-17T08:17:31.824000+00:00,cart-svc,INFO,GET /health z=ok status=200 latency_ms=4 host=ip-10-0-4-214 rid=req_359422681391,,,,no,yes
+evt-000266,2026-08-17T09:50:21.847000+00:00,payments-gw,ERROR,"PaymentProcessorException: POST https://api.stripe.com/v1/charges → HTTP 504 Gateway Timeout after 15000ms charge_id=ch_pending rid=req_489299895607
+    at com.lyzr.pay.StripeClient.charge(StripeClient.java:201)",,,,no,no
+evt-000267,2026-08-17T08:41:30.348000+00:00,auth-svc,ERROR,OAuth token rejected: invalid_client — client secret no longer accepted by idp.internal. JWKS refresh failed with 401. rid=req_057320030087,,,,no,no
+evt-000268,2026-08-17T13:36:14.758000+00:00,auth-svc,ERROR,"com.lyzr.auth.JwtException: JWT expired at 2026-08-17T12:00:00Z, current time 2026-08-17T14:22:01Z. Also failed to fetch JWKS from https://idp.internal/.well-known/jwks.json status=401 invalid_client rid=req_298665917986
+    at com.lyzr.auth.TokenVerifier.verify(TokenVerifier.java:64)",,,,no,no
+evt-000269,2026-08-17T13:21:05.705000+00:00,payments-gw,ERROR,Stripe RateLimitError 429 on /v1/payment_intents; quota exceeded for live mode. rid=req_850907693749,,,,no,no
+evt-000270,2026-08-17T11:18:14.899000+00:00,checkout-api,WARN,retry succeeded on attempt=2 op=fetch-profile rid=req_354759765684 elapsed_ms=40,,,,no,yes
+evt-000271,2026-08-17T12:43:23.916000+00:00,checkout-api,ERROR,TypeError: Cannot read properties of undefined (reading 'items') in checkout CartService.addItem after deploy checkout-api:1.18.0 rid=req_176800855920,,,,no,no
+evt-000272,2026-08-17T09:41:26.498000+00:00,checkout-api,ERROR,"org.postgresql.util.PSQLException: FATAL: remaining connection slots are reserved for non-replication superuser connections datasource=checkout-db pool=HikariPool-1 active=50 idle=0 awaiting=24 rid=req_461229937700
+    at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:180)
+    at com.lyzr.checkout.OrderRepo.insert(OrderRepo.java:88)",,,,no,no
+evt-000273,2026-08-17T08:08:06.366000+00:00,inventory-svc,WARN,deprecated API usage endpoint=/v1/orders/legacy caller=mobile-ios rid=req_593263798805 — still served,,,,no,yes
+evt-000274,2026-08-17T13:00:49.281000+00:00,cart-svc,ERROR,redis.clients.jedis.exceptions.JedisDataException: OOM command not allowed when used memory > 'maxmemory'. evicted_keys=18420 used_memory=2040109465 maxmemory=2040109465 rid=req_928932914133,,,,no,no
+evt-000275,2026-08-17T13:21:59.778000+00:00,payments-gw,INFO,connection pool stats active=3 idle=12 waiters=0 rid=req_237045863496,,,,no,yes
+evt-000276,2026-08-17T11:00:42.555000+00:00,cart-svc,INFO,cache HIT key=session:36c59dac ttl=300 rid=req_761854335443,,,,no,yes
+evt-000277,2026-08-17T13:27:18.056000+00:00,worker-jobs,INFO,GET /health z=ok status=200 latency_ms=4 host=ip-10-0-4-105 rid=req_732407605075,,,,no,yes
+evt-000278,2026-08-17T11:50:33.610000+00:00,api-gateway,INFO,metrics scrape /metrics 200 bytes=2048 rid=req_543354278056,,,,no,yes
+evt-000279,2026-08-17T10:29:00.197000+00:00,auth-svc,ERROR,"com.lyzr.auth.JwtException: JWT expired at 2026-08-17T12:00:00Z, current time 2026-08-17T14:22:01Z. Also failed to fetch JWKS from https://idp.internal/.well-known/jwks.json status=401 invalid_client rid=req_977078913877
+    at com.lyzr.auth.TokenVerifier.verify(TokenVerifier.java:64)",,,,no,no
+evt-000280,2026-08-17T12:38:57.368000+00:00,inventory-svc,ERROR,kafka consumer lag=120000 on inventory.updates (group inventory-svc-g1); offset commit failed after rebalance. rid=req_782813408006,,,,no,no
+evt-000281,2026-08-17T12:49:20.243000+00:00,checkout-api,ERROR,"java.lang.NullPointerException: Cannot invoke ""Cart.getItems()"" because ""cart"" is null at com.lyzr.checkout.CartService.addItem(CartService.java:41) deploy=checkout-api:1.18.0 rid=req_811100304578
+    at com.lyzr.checkout.CheckoutController.post(CheckoutController.java:22)",,,,no,no
+evt-000282,2026-08-17T11:13:46.816000+00:00,api-gateway,INFO,GET /health z=ok status=200 latency_ms=4 host=ip-10-0-8-58 rid=req_031509583569,,,,no,yes
+evt-000283,2026-08-17T11:25:59.565000+00:00,checkout-api,ERROR,"org.postgresql.util.PSQLException: FATAL: remaining connection slots are reserved for non-replication superuser connections datasource=checkout-db pool=HikariPool-1 active=50 idle=0 awaiting=24 rid=req_944857048239
+    at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:180)
+    at com.lyzr.checkout.OrderRepo.insert(OrderRepo.java:88)",,,,no,no
+evt-000284,2026-08-17T08:44:01.669000+00:00,auth-svc,ERROR,"com.lyzr.auth.JwtException: JWT expired at 2026-08-17T12:00:00Z, current time 2026-08-17T14:22:01Z. Also failed to fetch JWKS from https://idp.internal/.well-known/jwks.json status=401 invalid_client rid=req_504255048076
+    at com.lyzr.auth.TokenVerifier.verify(TokenVerifier.java:64)",,,,no,no
+evt-000285,2026-08-17T13:18:28.500000+00:00,payments-gw,ERROR,Stripe RateLimitError 429 on /v1/payment_intents; quota exceeded for live mode. rid=req_574900639822,,,,no,no
+evt-000286,2026-08-17T13:45:38.502000+00:00,auth-svc,ERROR,"com.lyzr.auth.JwtException: JWT expired at 2026-08-17T12:00:00Z, current time 2026-08-17T14:22:01Z. Also failed to fetch JWKS from https://idp.internal/.well-known/jwks.json status=401 invalid_client rid=req_437934513371
+    at com.lyzr.auth.TokenVerifier.verify(TokenVerifier.java:64)",,,,no,no
+evt-000287,2026-08-17T11:05:18.819000+00:00,checkout-api,WARN,deprecated API usage endpoint=/v1/orders/legacy caller=mobile-ios rid=req_720151617123 — still served,,,,no,yes
+evt-000288,2026-08-17T11:03:42.519000+00:00,payments-gw,ERROR,com.stripe.exception.RateLimitError: HTTP 429 Too Many Requests from api.stripe.com retry-after=12 request-id=req_stripe_2999bbef rid=req_350525458521,,,,no,no
+evt-000289,2026-08-17T10:37:05.693000+00:00,inventory-svc,INFO,connection pool stats active=3 idle=12 waiters=0 rid=req_281146714497,,,,no,yes
+evt-000290,2026-08-17T13:01:03.148000+00:00,auth-svc,INFO,login success user_hash=faf14ff0 method=password rid=req_531866089440,,,,no,yes
+evt-000291,2026-08-17T11:44:20.044000+00:00,api-gateway,INFO,connection pool stats active=3 idle=12 waiters=0 rid=req_954864762910,,,,no,yes
+evt-000292,2026-08-17T08:59:02.391000+00:00,notify-svc,INFO,liveness probe passed kube_probe=http host=ip-10-0-3-205 rid=req_882236590250,,,,no,yes
+evt-000293,2026-08-17T09:02:28.577000+00:00,cart-svc,INFO,liveness probe passed kube_probe=http host=ip-10-0-3-125 rid=req_919979248949,,,,no,yes
+evt-000294,2026-08-17T09:14:56.718000+00:00,payments-gw,ERROR,payments-gw: downstream payment-processor timed out after 15000ms (gateway timeout). No charge confirmation received. rid=req_339538762514,,,,no,no
+evt-000295,2026-08-17T10:30:32.193000+00:00,payments-gw,ERROR,com.stripe.exception.RateLimitError: HTTP 429 Too Many Requests from api.stripe.com retry-after=12 request-id=req_stripe_3f5cf2f3 rid=req_252644409339,,,,no,no
+evt-000296,2026-08-17T11:01:53.823000+00:00,checkout-api,ERROR,"org.postgresql.util.PSQLException: FATAL: remaining connection slots are reserved for non-replication superuser connections datasource=checkout-db pool=HikariPool-1 active=50 idle=0 awaiting=24 rid=req_551479758282
+    at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:180)
+    at com.lyzr.checkout.OrderRepo.insert(OrderRepo.java:88)",,,,no,no
+evt-000297,2026-08-17T12:28:15.204000+00:00,payments-gw,ERROR,com.stripe.exception.RateLimitError: HTTP 429 Too Many Requests from api.stripe.com retry-after=12 request-id=req_stripe_723ef466 rid=req_851527846849,,,,no,no
+evt-000298,2026-08-17T10:32:07.473000+00:00,auth-svc,WARN,retry succeeded on attempt=2 op=fetch-profile rid=req_211521368324 elapsed_ms=40,,,,no,yes
+evt-000299,2026-08-17T09:44:01.052000+00:00,checkout-api,ERROR,TypeError: Cannot read properties of undefined (reading 'items') in checkout CartService.addItem after deploy checkout-api:1.18.0 rid=req_710088072580,,,,no,no
+evt-000300,2026-08-17T10:05:02.392000+00:00,checkout-api,ERROR,TypeError: Cannot read properties of undefined (reading 'items') in checkout CartService.addItem after deploy checkout-api:1.18.0 rid=req_467551601376,,,,no,no
+evt-000301,2026-08-17T10:16:44.026000+00:00,auth-svc,INFO,cache HIT key=session:e3b137fc ttl=300 rid=req_045518220870,,,,no,yes
+evt-000302,2026-08-17T13:40:57.648000+00:00,auth-svc,INFO,login success user_hash=25f934bf method=password rid=req_089761667273,,,,no,yes
+evt-000303,2026-08-17T09:59:46.141000+00:00,auth-svc,INFO,login success user_hash=95a76d79 method=password rid=req_821467220156,,,,no,yes
+evt-000304,2026-08-17T10:40:41.226000+00:00,cart-svc,INFO,cache HIT key=session:7da67785 ttl=300 rid=req_522657187359,,,,no,yes
+evt-000305,2026-08-17T12:23:53.109000+00:00,api-gateway,WARN,deprecated API usage endpoint=/v1/orders/legacy caller=mobile-ios rid=req_277842780911 — still served,,,,no,yes
+evt-000306,2026-08-17T13:04:43.694000+00:00,api-gateway,WARN,deprecated API usage endpoint=/v1/orders/legacy caller=mobile-ios rid=req_372693488384 — still served,,,,no,yes
+evt-000307,2026-08-17T12:49:45.301000+00:00,api-gateway,INFO,metrics scrape /metrics 200 bytes=2048 rid=req_603809543617,,,,no,yes
+evt-000308,2026-08-17T11:41:46.304000+00:00,payments-gw,ERROR,Stripe RateLimitError 429 on /v1/payment_intents; quota exceeded for live mode. rid=req_977096633354,,,,no,no
+evt-000309,2026-08-17T13:55:16.204000+00:00,payments-gw,ERROR,com.stripe.exception.RateLimitError: HTTP 429 Too Many Requests from api.stripe.com retry-after=12 request-id=req_stripe_286ed390 rid=req_605437997984,,,,no,no
+evt-000310,2026-08-17T10:57:09.795000+00:00,api-gateway,INFO,connection pool stats active=3 idle=12 waiters=0 rid=req_500019373152,,,,no,yes
+evt-000311,2026-08-17T13:50:48.075000+00:00,inventory-svc,ERROR,kafka consumer lag=120000 on inventory.updates (group inventory-svc-g1); offset commit failed after rebalance. rid=req_843577941619,,,,no,no
+evt-000312,2026-08-17T12:35:11.296000+00:00,cart-svc,ERROR,redis.clients.jedis.exceptions.JedisDataException: OOM command not allowed when used memory > 'maxmemory'. evicted_keys=18420 used_memory=2040109465 maxmemory=2040109465 rid=req_255288401397,,,,no,no
+evt-000313,2026-08-17T12:21:33.936000+00:00,auth-svc,ERROR,OAuth token rejected: invalid_client — client secret no longer accepted by idp.internal. JWKS refresh failed with 401. rid=req_231994091775,,,,no,no
+evt-000314,2026-08-17T11:20:44.902000+00:00,cart-svc,ERROR,redis.clients.jedis.exceptions.JedisDataException: OOM command not allowed when used memory > 'maxmemory'. evicted_keys=18420 used_memory=2040109465 maxmemory=2040109465 rid=req_803542558409,,,,no,no
+evt-000315,2026-08-17T12:48:26.941000+00:00,payments-gw,ERROR,com.stripe.exception.RateLimitError: HTTP 429 Too Many Requests from api.stripe.com retry-after=12 request-id=req_stripe_c8cce2c2 rid=req_710533231606,,,,no,no
+evt-000316,2026-08-17T10:27:25.947000+00:00,payments-gw,WARN,retry succeeded on attempt=2 op=fetch-profile rid=req_801158030343 elapsed_ms=40,,,,no,yes
+evt-000317,2026-08-17T09:51:21.420000+00:00,auth-svc,ERROR,OAuth token rejected: invalid_client — client secret no longer accepted by idp.internal. JWKS refresh failed with 401. rid=req_481117672542,,,,no,no
+evt-000318,2026-08-17T11:54:35.398000+00:00,inventory-svc,ERROR,org.apache.kafka.clients.consumer.CommitFailedException: Commit cannot be completed since the group has already rebalanced. consumer_lag=128441 topic=inventory.updates group=inventory-svc-g1 rid=req_031763784467,,,,no,no
+evt-000319,2026-08-17T11:35:07.382000+00:00,payments-gw,ERROR,payments-gw: downstream payment-processor timed out after 15000ms (gateway timeout). No charge confirmation received. rid=req_307304296251,,,,no,no
+evt-000320,2026-08-17T09:04:41.571000+00:00,checkout-api,INFO,cache HIT key=session:f2f9e5fa ttl=300 rid=req_163860419795,,,,no,yes
+evt-000321,2026-08-17T10:08:45.395000+00:00,payments-gw,ERROR,payments-gw: downstream payment-processor timed out after 15000ms (gateway timeout). No charge confirmation received. rid=req_455381080979,payments,downstream_timeout,retry_with_backoff,yes,no
+evt-000322,2026-08-17T12:00:13.079000+00:00,inventory-svc,INFO,GET /health z=ok status=200 latency_ms=4 host=ip-10-0-4-74 rid=req_857987636625,,,,no,yes
+evt-000323,2026-08-17T11:59:04.449000+00:00,auth-svc,INFO,connection pool stats active=3 idle=12 waiters=0 rid=req_710836625307,,,,no,yes
+evt-000324,2026-08-17T08:03:36.544000+00:00,worker-jobs,ERROR,filesystem /var at 96% on worker-jobs; log rotation failed: ENOSPC (no space left on device) rid=req_678864464039,,,,no,no
+evt-000325,2026-08-17T13:46:24.433000+00:00,api-gateway,INFO,metrics scrape /metrics 200 bytes=2048 rid=req_376744275623,,,,no,yes
+evt-000326,2026-08-17T12:23:39.107000+00:00,payments-gw,ERROR,Stripe RateLimitError 429 on /v1/payment_intents; quota exceeded for live mode. rid=req_746346526827,,,,no,no
+evt-000327,2026-08-17T09:15:50.242000+00:00,payments-gw,ERROR,payments-gw: downstream payment-processor timed out after 15000ms (gateway timeout). No charge confirmation received. rid=req_398545891235,,,,no,no
+evt-000328,2026-08-17T08:34:10.591000+00:00,payments-gw,ERROR,com.stripe.exception.RateLimitError: HTTP 429 Too Many Requests from api.stripe.com retry-after=12 request-id=req_stripe_36fce0ac rid=req_773113226056,,,,no,no
+evt-000329,2026-08-17T12:22:27.895000+00:00,payments-gw,ERROR,"PaymentProcessorException: POST https://api.stripe.com/v1/charges → HTTP 504 Gateway Timeout after 15000ms charge_id=ch_pending rid=req_152920865098
+    at com.lyzr.pay.StripeClient.charge(StripeClient.java:201)",payments,downstream_timeout,retry_with_backoff,yes,no
+evt-000330,2026-08-17T13:50:19.789000+00:00,checkout-api,ERROR,"org.postgresql.util.PSQLException: FATAL: remaining connection slots are reserved for non-replication superuser connections datasource=checkout-db pool=HikariPool-1 active=50 idle=0 awaiting=24 rid=req_952732135176
+    at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:180)
+    at com.lyzr.checkout.OrderRepo.insert(OrderRepo.java:88)",,,,no,no
+evt-000331,2026-08-17T11:32:15.464000+00:00,checkout-api,INFO,liveness probe passed kube_probe=http host=ip-10-0-9-38 rid=req_126669858209,,,,no,yes
+evt-000332,2026-08-17T11:08:29.340000+00:00,inventory-svc,INFO,scheduled job completed job=session-cleanup rows=12 duration_ms=88 rid=req_003524233168,,,,no,yes
+evt-000333,2026-08-17T08:24:09.411000+00:00,checkout-api,ERROR,"java.lang.NullPointerException: Cannot invoke ""Cart.getItems()"" because ""cart"" is null at com.lyzr.checkout.CartService.addItem(CartService.java:41) deploy=checkout-api:1.18.0 rid=req_073899557866
+    at com.lyzr.checkout.CheckoutController.post(CheckoutController.java:22)",,,,no,no
+evt-000334,2026-08-17T10:44:48.897000+00:00,payments-gw,ERROR,payments-gw: downstream payment-processor timed out after 15000ms (gateway timeout). No charge confirmation received. rid=req_894358913631,,,,no,no
+evt-000335,2026-08-17T08:08:32.246000+00:00,worker-jobs,ERROR,filesystem /var at 96% on worker-jobs; log rotation failed: ENOSPC (no space left on device) rid=req_966098821122,,,,no,no
+evt-000336,2026-08-17T09:37:34.519000+00:00,api-gateway,INFO,GET /api/v1/cart status=200 bytes=512 rid=req_965174036082 ua=okhttp,,,,no,yes
+evt-000337,2026-08-17T12:15:15.941000+00:00,checkout-api,INFO,connection pool stats active=3 idle=12 waiters=0 rid=req_371037316428,,,,no,yes
+evt-000338,2026-08-17T11:37:29.834000+00:00,worker-jobs,ERROR,filesystem /var at 96% on worker-jobs; log rotation failed: ENOSPC (no space left on device) rid=req_867771540310,infrastructure,disk_full,expand_volume,yes,no
+evt-000339,2026-08-17T10:41:10.334000+00:00,auth-svc,INFO,login success user_hash=bb7bee03 method=password rid=req_401921209060,,,,no,yes
+evt-000340,2026-08-17T10:36:18.794000+00:00,inventory-svc,INFO,GET /health z=ok status=200 latency_ms=4 host=ip-10-0-8-217 rid=req_618510071124,,,,no,yes
+evt-000341,2026-08-17T12:52:39.973000+00:00,inventory-svc,INFO,scheduled job completed job=session-cleanup rows=12 duration_ms=88 rid=req_254482841033,,,,no,yes
+evt-000342,2026-08-17T09:30:36.811000+00:00,payments-gw,WARN,retry succeeded on attempt=2 op=fetch-profile rid=req_295959373593 elapsed_ms=40,,,,no,yes
+evt-000343,2026-08-17T10:19:32.296000+00:00,checkout-api,INFO,liveness probe passed kube_probe=http host=ip-10-0-3-199 rid=req_331590472439,,,,no,yes
+evt-000344,2026-08-17T13:23:34.274000+00:00,inventory-svc,WARN,deprecated API usage endpoint=/v1/orders/legacy caller=mobile-ios rid=req_887408586371 — still served,,,,no,yes
+evt-000345,2026-08-17T13:32:31.540000+00:00,cart-svc,ERROR,"Redis eviction storm: used_memory at maxmemory, keys evicted continuously on cart-svc replica. SET session failed. rid=req_237322386179",cache,memory_pressure,scale_up_replicas,yes,no
+evt-000346,2026-08-17T11:07:33.731000+00:00,cart-svc,INFO,scheduled job completed job=session-cleanup rows=12 duration_ms=88 rid=req_662805910527,,,,no,yes
+evt-000347,2026-08-17T09:17:12.523000+00:00,auth-svc,ERROR,"com.lyzr.auth.JwtException: JWT expired at 2026-08-17T12:00:00Z, current time 2026-08-17T14:22:01Z. Also failed to fetch JWKS from https://idp.internal/.well-known/jwks.json status=401 invalid_client rid=req_262499217021
+    at com.lyzr.auth.TokenVerifier.verify(TokenVerifier.java:64)",,,,no,no
+evt-000348,2026-08-17T13:07:48.042000+00:00,auth-svc,ERROR,OAuth token rejected: invalid_client — client secret no longer accepted by idp.internal. JWKS refresh failed with 401. rid=req_639699331016,,,,no,no
+evt-000349,2026-08-17T12:38:58.115000+00:00,payments-gw,ERROR,"PaymentProcessorException: POST https://api.stripe.com/v1/charges → HTTP 504 Gateway Timeout after 15000ms charge_id=ch_pending rid=req_185923423266
+    at com.lyzr.pay.StripeClient.charge(StripeClient.java:201)",,,,no,no
+evt-000350,2026-08-17T11:54:25.001000+00:00,checkout-api,ERROR,"java.lang.NullPointerException: Cannot invoke ""Cart.getItems()"" because ""cart"" is null at com.lyzr.checkout.CartService.addItem(CartService.java:41) deploy=checkout-api:1.18.0 rid=req_019482202674
+    at com.lyzr.checkout.CheckoutController.post(CheckoutController.java:22)",application,null_dereference,rollback_deploy,yes,no
+evt-000351,2026-08-17T12:56:42.536000+00:00,payments-gw,ERROR,payments-gw: downstream payment-processor timed out after 15000ms (gateway timeout). No charge confirmation received. rid=req_118553050124,,,,no,no
+evt-000352,2026-08-17T11:17:48.650000+00:00,notify-svc,INFO,connection pool stats active=3 idle=12 waiters=0 rid=req_932062243790,,,,no,yes
+evt-000353,2026-08-17T13:08:46.031000+00:00,checkout-api,ERROR,TypeError: Cannot read properties of undefined (reading 'items') in checkout CartService.addItem after deploy checkout-api:1.18.0 rid=req_926468006901,,,,no,no
+evt-000354,2026-08-17T12:12:20.237000+00:00,auth-svc,ERROR,"com.lyzr.auth.JwtException: JWT expired at 2026-08-17T12:00:00Z, current time 2026-08-17T14:22:01Z. Also failed to fetch JWKS from https://idp.internal/.well-known/jwks.json status=401 invalid_client rid=req_606339659651
+    at com.lyzr.auth.TokenVerifier.verify(TokenVerifier.java:64)",,,,no,no
+evt-000355,2026-08-17T13:31:16.433000+00:00,payments-gw,INFO,liveness probe passed kube_probe=http host=ip-10-0-5-139 rid=req_722105942877,,,,no,yes
+evt-000356,2026-08-17T11:59:17.739000+00:00,checkout-api,ERROR,"java.lang.NullPointerException: Cannot invoke ""Cart.getItems()"" because ""cart"" is null at com.lyzr.checkout.CartService.addItem(CartService.java:41) deploy=checkout-api:1.18.0 rid=req_860949097963
+    at com.lyzr.checkout.CheckoutController.post(CheckoutController.java:22)",,,,no,no
+evt-000357,2026-08-17T11:50:58.888000+00:00,payments-gw,WARN,retry succeeded on attempt=2 op=fetch-profile rid=req_066814103555 elapsed_ms=40,,,,no,yes
+evt-000358,2026-08-17T08:22:50.315000+00:00,api-gateway,INFO,GET /api/v1/cart status=200 bytes=512 rid=req_641535897688 ua=okhttp,,,,no,yes
+evt-000359,2026-08-17T11:38:15.249000+00:00,auth-svc,INFO,scheduled job completed job=session-cleanup rows=12 duration_ms=88 rid=req_457222530916,,,,no,yes
+evt-000360,2026-08-17T10:40:15.206000+00:00,worker-jobs,ERROR,java.io.IOException: No space left on device writing /var/log/worker/jobs.log disk_used_pct=97 mount=/var host=ip-10-0-8-13 rid=req_889841108290,infrastructure,disk_full,expand_volume,yes,no
+evt-000361,2026-08-17T09:54:29.448000+00:00,payments-gw,ERROR,com.stripe.exception.RateLimitError: HTTP 429 Too Many Requests from api.stripe.com retry-after=12 request-id=req_stripe_8cd34c62 rid=req_844741523484,,,,no,no
+evt-000362,2026-08-17T13:53:20.627000+00:00,auth-svc,ERROR,OAuth token rejected: invalid_client — client secret no longer accepted by idp.internal. JWKS refresh failed with 401. rid=req_116329111631,,,,no,no
+evt-000363,2026-08-17T13:03:31.677000+00:00,auth-svc,INFO,login success user_hash=747b6dba method=password rid=req_862361016774,,,,no,yes
+evt-000364,2026-08-17T13:57:57.511000+00:00,notify-svc,INFO,liveness probe passed kube_probe=http host=ip-10-0-6-58 rid=req_293780765787,,,,no,yes
+evt-000365,2026-08-17T13:34:23.623000+00:00,cart-svc,ERROR,redis.clients.jedis.exceptions.JedisDataException: OOM command not allowed when used memory > 'maxmemory'. evicted_keys=18420 used_memory=2040109465 maxmemory=2040109465 rid=req_095539313082,,,,no,no
+evt-000366,2026-08-17T10:43:32.925000+00:00,auth-svc,INFO,cache HIT key=session:19bad7ae ttl=300 rid=req_699050464905,,,,no,yes
+evt-000367,2026-08-17T10:47:33.163000+00:00,cart-svc,ERROR,redis.clients.jedis.exceptions.JedisDataException: OOM command not allowed when used memory > 'maxmemory'. evicted_keys=18420 used_memory=2040109465 maxmemory=2040109465 rid=req_011050424083,,,,no,no
+evt-000368,2026-08-17T10:22:25.392000+00:00,worker-jobs,ERROR,java.io.IOException: No space left on device writing /var/log/worker/jobs.log disk_used_pct=97 mount=/var host=ip-10-0-4-5 rid=req_154540161162,,,,no,no
+evt-000369,2026-08-17T13:30:19.215000+00:00,auth-svc,INFO,login success user_hash=8da01097 method=password rid=req_975453338540,,,,no,yes
+evt-000370,2026-08-17T10:00:50.759000+00:00,worker-jobs,ERROR,java.io.IOException: No space left on device writing /var/log/worker/jobs.log disk_used_pct=97 mount=/var host=ip-10-0-1-148 rid=req_404599351747,,,,no,no
+evt-000371,2026-08-17T10:19:15.208000+00:00,worker-jobs,ERROR,java.io.IOException: No space left on device writing /var/log/worker/jobs.log disk_used_pct=97 mount=/var host=ip-10-0-7-66 rid=req_327385361962,,,,no,no
+evt-000372,2026-08-17T12:41:40.047000+00:00,auth-svc,ERROR,OAuth token rejected: invalid_client — client secret no longer accepted by idp.internal. JWKS refresh failed with 401. rid=req_130450217765,,,,no,no
+evt-000373,2026-08-17T13:42:56.505000+00:00,payments-gw,INFO,GET /health z=ok status=200 latency_ms=4 host=ip-10-0-3-247 rid=req_170091008492,,,,no,yes
+evt-000374,2026-08-17T13:41:11.828000+00:00,auth-svc,ERROR,"com.lyzr.auth.JwtException: JWT expired at 2026-08-17T12:00:00Z, current time 2026-08-17T14:22:01Z. Also failed to fetch JWKS from https://idp.internal/.well-known/jwks.json status=401 invalid_client rid=req_414882014361
+    at com.lyzr.auth.TokenVerifier.verify(TokenVerifier.java:64)",auth,expired_credentials,rotate_credentials,yes,no
+evt-000375,2026-08-17T13:15:07.644000+00:00,worker-jobs,INFO,liveness probe passed kube_probe=http host=ip-10-0-8-22 rid=req_902433132686,,,,no,yes
+evt-000376,2026-08-17T10:32:49.095000+00:00,cart-svc,ERROR,"Redis eviction storm: used_memory at maxmemory, keys evicted continuously on cart-svc replica. SET session failed. rid=req_538674007297",,,,no,no
+evt-000377,2026-08-17T08:21:58.781000+00:00,auth-svc,INFO,login success user_hash=f366bad4 method=password rid=req_249500349165,,,,no,yes
+evt-000378,2026-08-17T12:25:13.492000+00:00,auth-svc,INFO,liveness probe passed kube_probe=http host=ip-10-0-3-108 rid=req_828612436713,,,,no,yes
+evt-000379,2026-08-17T10:38:02.081000+00:00,api-gateway,INFO,connection pool stats active=3 idle=12 waiters=0 rid=req_605928833000,,,,no,yes
+evt-000380,2026-08-17T12:41:30.679000+00:00,cart-svc,INFO,cache HIT key=session:bc67f831 ttl=300 rid=req_521886518414,,,,no,yes
+evt-000381,2026-08-17T09:15:34.154000+00:00,inventory-svc,INFO,liveness probe passed kube_probe=http host=ip-10-0-9-24 rid=req_297359885684,,,,no,yes
+evt-000382,2026-08-17T10:46:40.840000+00:00,checkout-api,INFO,cache HIT key=session:38f16a81 ttl=300 rid=req_519083705463,,,,no,yes
+evt-000383,2026-08-17T09:27:22.975000+00:00,inventory-svc,ERROR,org.apache.kafka.clients.consumer.CommitFailedException: Commit cannot be completed since the group has already rebalanced. consumer_lag=128441 topic=inventory.updates group=inventory-svc-g1 rid=req_064200760458,streaming,consumer_lag,restart_consumer,yes,no
+evt-000384,2026-08-17T10:16:16.682000+00:00,notify-svc,WARN,deprecated API usage endpoint=/v1/orders/legacy caller=mobile-ios rid=req_046646362417 — still served,,,,no,yes
+evt-000385,2026-08-17T10:49:15.080000+00:00,payments-gw,ERROR,com.stripe.exception.RateLimitError: HTTP 429 Too Many Requests from api.stripe.com retry-after=12 request-id=req_stripe_9db54283 rid=req_441100917930,,,,no,no
+evt-000386,2026-08-17T10:14:37.285000+00:00,payments-gw,ERROR,Stripe RateLimitError 429 on /v1/payment_intents; quota exceeded for live mode. rid=req_588033095688,,,,no,no
+evt-000387,2026-08-17T13:58:58.442000+00:00,checkout-api,ERROR,"Could not obtain JDBC connection from pool after 30000ms: HikariPool-1 - Connection is not available, request timed out after 30000ms (checkout-db, active=50). rid=req_445807966501",,,,no,no
+evt-000388,2026-08-17T08:43:09.354000+00:00,cart-svc,ERROR,"Redis eviction storm: used_memory at maxmemory, keys evicted continuously on cart-svc replica. SET session failed. rid=req_899342668835",,,,no,no
+evt-000389,2026-08-17T13:24:13.231000+00:00,payments-gw,ERROR,com.stripe.exception.RateLimitError: HTTP 429 Too Many Requests from api.stripe.com retry-after=12 request-id=req_stripe_36a2c52b rid=req_000408810792,,,,no,no
+evt-000390,2026-08-17T12:05:10.239000+00:00,auth-svc,ERROR,"com.lyzr.auth.JwtException: JWT expired at 2026-08-17T12:00:00Z, current time 2026-08-17T14:22:01Z. Also failed to fetch JWKS from https://idp.internal/.well-known/jwks.json status=401 invalid_client rid=req_260788634696
+    at com.lyzr.auth.TokenVerifier.verify(TokenVerifier.java:64)",auth,expired_credentials,rotate_credentials,yes,no
+evt-000391,2026-08-17T12:53:15.768000+00:00,auth-svc,INFO,scheduled job completed job=session-cleanup rows=12 duration_ms=88 rid=req_418264390725,,,,no,yes
+evt-000392,2026-08-17T12:13:47.583000+00:00,notify-svc,WARN,retry succeeded on attempt=2 op=fetch-profile rid=req_269946052512 elapsed_ms=40,,,,no,yes
+evt-000393,2026-08-17T11:43:56.024000+00:00,payments-gw,ERROR,Stripe RateLimitError 429 on /v1/payment_intents; quota exceeded for live mode. rid=req_405719475778,,,,no,no
+evt-000394,2026-08-17T11:20:36.557000+00:00,auth-svc,INFO,login success user_hash=f3579560 method=password rid=req_487235620303,,,,no,yes
+evt-000395,2026-08-17T08:40:36.700000+00:00,worker-jobs,ERROR,java.io.IOException: No space left on device writing /var/log/worker/jobs.log disk_used_pct=97 mount=/var host=ip-10-0-1-240 rid=req_249290861585,,,,no,no
+evt-000396,2026-08-17T10:32:05.685000+00:00,cart-svc,INFO,scheduled job completed job=session-cleanup rows=12 duration_ms=88 rid=req_992426927558,,,,no,yes
+evt-000397,2026-08-17T09:27:13.833000+00:00,auth-svc,ERROR,"com.lyzr.auth.JwtException: JWT expired at 2026-08-17T12:00:00Z, current time 2026-08-17T14:22:01Z. Also failed to fetch JWKS from https://idp.internal/.well-known/jwks.json status=401 invalid_client rid=req_318044927983
+    at com.lyzr.auth.TokenVerifier.verify(TokenVerifier.java:64)",,,,no,no
+evt-000398,2026-08-17T12:25:34.196000+00:00,checkout-api,ERROR,"org.postgresql.util.PSQLException: FATAL: remaining connection slots are reserved for non-replication superuser connections datasource=checkout-db pool=HikariPool-1 active=50 idle=0 awaiting=24 rid=req_198895065308
+    at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:180)
+    at com.lyzr.checkout.OrderRepo.insert(OrderRepo.java:88)",database,connection_pool_exhaustion,increase_db_pool,yes,no
+evt-000399,2026-08-17T12:50:51.720000+00:00,notify-svc,INFO,cache HIT key=session:6e3f683a ttl=300 rid=req_004810296150,,,,no,yes
+evt-000400,2026-08-17T08:20:13.129000+00:00,api-gateway,INFO,GET /api/v1/cart status=200 bytes=512 rid=req_817410343160 ua=okhttp,,,,no,yes
+evt-000401,2026-08-17T13:55:33.997000+00:00,cart-svc,ERROR,redis.clients.jedis.exceptions.JedisDataException: OOM command not allowed when used memory > 'maxmemory'. evicted_keys=18420 used_memory=2040109465 maxmemory=2040109465 rid=req_948346287200,,,,no,no
+evt-000402,2026-08-17T09:26:16.451000+00:00,cart-svc,ERROR,redis.clients.jedis.exceptions.JedisDataException: OOM command not allowed when used memory > 'maxmemory'. evicted_keys=18420 used_memory=2040109465 maxmemory=2040109465 rid=req_687622437601,,,,no,no
+evt-000403,2026-08-17T11:58:01.497000+00:00,api-gateway,INFO,scheduled job completed job=session-cleanup rows=12 duration_ms=88 rid=req_982918074517,,,,no,yes
+evt-000404,2026-08-17T08:56:11.915000+00:00,payments-gw,ERROR,com.stripe.exception.RateLimitError: HTTP 429 Too Many Requests from api.stripe.com retry-after=12 request-id=req_stripe_2ab8bd33 rid=req_545698955756,,,,no,no
+evt-000405,2026-08-17T12:15:58.705000+00:00,inventory-svc,INFO,GET /health z=ok status=200 latency_ms=4 host=ip-10-0-8-35 rid=req_822894448206,,,,no,yes
+evt-000406,2026-08-17T08:37:47.778000+00:00,inventory-svc,INFO,GET /health z=ok status=200 latency_ms=4 host=ip-10-0-8-212 rid=req_061157982007,,,,no,yes
+evt-000407,2026-08-17T08:34:49.554000+00:00,cart-svc,ERROR,"Redis eviction storm: used_memory at maxmemory, keys evicted continuously on cart-svc replica. SET session failed. rid=req_433885200293",,,,no,no
+evt-000408,2026-08-17T09:42:20.441000+00:00,cart-svc,ERROR,"Redis eviction storm: used_memory at maxmemory, keys evicted continuously on cart-svc replica. SET session failed. rid=req_486655303096",,,,no,no
+evt-000409,2026-08-17T08:34:33.171000+00:00,inventory-svc,ERROR,org.apache.kafka.clients.consumer.CommitFailedException: Commit cannot be completed since the group has already rebalanced. consumer_lag=128441 topic=inventory.updates group=inventory-svc-g1 rid=req_292654089655,,,,no,no
+evt-000410,2026-08-17T11:02:08.249000+00:00,worker-jobs,INFO,scheduled job completed job=session-cleanup rows=12 duration_ms=88 rid=req_726243207371,,,,no,yes
+evt-000411,2026-08-17T13:46:18.279000+00:00,checkout-api,ERROR,"org.postgresql.util.PSQLException: FATAL: remaining connection slots are reserved for non-replication superuser connections datasource=checkout-db pool=HikariPool-1 active=50 idle=0 awaiting=24 rid=req_844412769960
+    at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:180)
+    at com.lyzr.checkout.OrderRepo.insert(OrderRepo.java:88)",,,,no,no
+evt-000412,2026-08-17T08:16:56.972000+00:00,checkout-api,INFO,GET /health z=ok status=200 latency_ms=4 host=ip-10-0-1-197 rid=req_246316204099,,,,no,yes
+evt-000413,2026-08-17T08:19:40.854000+00:00,api-gateway,INFO,connection pool stats active=3 idle=12 waiters=0 rid=req_010999011248,,,,no,yes
+evt-000414,2026-08-17T09:56:21.643000+00:00,auth-svc,ERROR,OAuth token rejected: invalid_client — client secret no longer accepted by idp.internal. JWKS refresh failed with 401. rid=req_670051296899,,,,no,no
+evt-000415,2026-08-17T12:11:50.653000+00:00,api-gateway,INFO,scheduled job completed job=session-cleanup rows=12 duration_ms=88 rid=req_749985945258,,,,no,yes
+evt-000416,2026-08-17T10:08:53.797000+00:00,inventory-svc,ERROR,org.apache.kafka.clients.consumer.CommitFailedException: Commit cannot be completed since the group has already rebalanced. consumer_lag=128441 topic=inventory.updates group=inventory-svc-g1 rid=req_154752570608,streaming,consumer_lag,restart_consumer,yes,no
+evt-000417,2026-08-17T13:25:29.002000+00:00,api-gateway,INFO,GET /api/v1/cart status=200 bytes=512 rid=req_956974775666 ua=okhttp,,,,no,yes
+evt-000418,2026-08-17T12:46:05.065000+00:00,checkout-api,ERROR,"org.postgresql.util.PSQLException: FATAL: remaining connection slots are reserved for non-replication superuser connections datasource=checkout-db pool=HikariPool-1 active=50 idle=0 awaiting=24 rid=req_132656141300
+    at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:180)
+    at com.lyzr.checkout.OrderRepo.insert(OrderRepo.java:88)",,,,no,no
+evt-000419,2026-08-17T08:17:49.237000+00:00,auth-svc,INFO,connection pool stats active=3 idle=12 waiters=0 rid=req_000672302490,,,,no,yes
+evt-000420,2026-08-17T11:46:52.433000+00:00,inventory-svc,ERROR,org.apache.kafka.clients.consumer.CommitFailedException: Commit cannot be completed since the group has already rebalanced. consumer_lag=128441 topic=inventory.updates group=inventory-svc-g1 rid=req_437181671620,,,,no,no
+evt-000421,2026-08-17T08:23:06.446000+00:00,auth-svc,INFO,login success user_hash=5aaab32f method=password rid=req_550744131878,,,,no,yes
+evt-000422,2026-08-17T08:09:05.377000+00:00,worker-jobs,ERROR,java.io.IOException: No space left on device writing /var/log/worker/jobs.log disk_used_pct=97 mount=/var host=ip-10-0-5-125 rid=req_561903224297,,,,no,no
+evt-000423,2026-08-17T12:01:16.452000+00:00,checkout-api,INFO,liveness probe passed kube_probe=http host=ip-10-0-6-123 rid=req_314837745591,,,,no,yes
+evt-000424,2026-08-17T13:11:31.451000+00:00,auth-svc,ERROR,OAuth token rejected: invalid_client — client secret no longer accepted by idp.internal. JWKS refresh failed with 401. rid=req_264286565492,auth,expired_credentials,rotate_credentials,yes,no
+evt-000425,2026-08-17T11:17:43.525000+00:00,api-gateway,INFO,GET /health z=ok status=200 latency_ms=4 host=ip-10-0-8-118 rid=req_126813571724,,,,no,yes
+evt-000426,2026-08-17T09:23:47.695000+00:00,inventory-svc,ERROR,kafka consumer lag=120000 on inventory.updates (group inventory-svc-g1); offset commit failed after rebalance. rid=req_402202911999,streaming,consumer_lag,restart_consumer,yes,no
+evt-000427,2026-08-17T11:20:59.447000+00:00,payments-gw,ERROR,com.stripe.exception.RateLimitError: HTTP 429 Too Many Requests from api.stripe.com retry-after=12 request-id=req_stripe_54f90429 rid=req_054893296571,payments,rate_limited,request_quota_increase,yes,no
+evt-000428,2026-08-17T10:44:42.870000+00:00,api-gateway,INFO,metrics scrape /metrics 200 bytes=2048 rid=req_790022600581,,,,no,yes
+evt-000429,2026-08-17T13:50:20.521000+00:00,api-gateway,INFO,metrics scrape /metrics 200 bytes=2048 rid=req_306352552364,,,,no,yes
+evt-000430,2026-08-17T08:10:35.767000+00:00,api-gateway,WARN,retry succeeded on attempt=2 op=fetch-profile rid=req_825828823896 elapsed_ms=40,,,,no,yes
+evt-000431,2026-08-17T13:17:04.985000+00:00,api-gateway,INFO,scheduled job completed job=session-cleanup rows=12 duration_ms=88 rid=req_592034016653,,,,no,yes
+evt-000432,2026-08-17T13:18:06.740000+00:00,checkout-api,ERROR,TypeError: Cannot read properties of undefined (reading 'items') in checkout CartService.addItem after deploy checkout-api:1.18.0 rid=req_490637827820,,,,no,no
+evt-000433,2026-08-17T12:28:32.425000+00:00,worker-jobs,ERROR,java.io.IOException: No space left on device writing /var/log/worker/jobs.log disk_used_pct=97 mount=/var host=ip-10-0-7-179 rid=req_556462757843,,,,no,no
+evt-000434,2026-08-17T13:56:59.769000+00:00,checkout-api,ERROR,"org.postgresql.util.PSQLException: FATAL: remaining connection slots are reserved for non-replication superuser connections datasource=checkout-db pool=HikariPool-1 active=50 idle=0 awaiting=24 rid=req_484124333765
+    at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:180)
+    at com.lyzr.checkout.OrderRepo.insert(OrderRepo.java:88)",,,,no,no
+evt-000435,2026-08-17T10:15:01.860000+00:00,payments-gw,WARN,retry succeeded on attempt=2 op=fetch-profile rid=req_948086780919 elapsed_ms=40,,,,no,yes
+evt-000436,2026-08-17T12:01:47.304000+00:00,auth-svc,INFO,login success user_hash=85c7504b method=password rid=req_458549792976,,,,no,yes
+evt-000437,2026-08-17T11:36:09.134000+00:00,notify-svc,WARN,deprecated API usage endpoint=/v1/orders/legacy caller=mobile-ios rid=req_287482374357 — still served,,,,no,yes
+evt-000438,2026-08-17T09:11:33.949000+00:00,cart-svc,WARN,retry succeeded on attempt=2 op=fetch-profile rid=req_397363671483 elapsed_ms=40,,,,no,yes
+evt-000439,2026-08-17T13:59:28.405000+00:00,cart-svc,WARN,retry succeeded on attempt=2 op=fetch-profile rid=req_628703172393 elapsed_ms=40,,,,no,yes
+evt-000440,2026-08-17T09:42:01.508000+00:00,payments-gw,ERROR,com.stripe.exception.RateLimitError: HTTP 429 Too Many Requests from api.stripe.com retry-after=12 request-id=req_stripe_be4969ec rid=req_441906979680,payments,rate_limited,request_quota_increase,yes,no
+evt-000441,2026-08-17T12:02:14.075000+00:00,checkout-api,INFO,cache HIT key=session:66d06371 ttl=300 rid=req_929770147567,,,,no,yes
+evt-000442,2026-08-17T10:19:12.383000+00:00,api-gateway,INFO,GET /api/v1/cart status=200 bytes=512 rid=req_800650578998 ua=okhttp,,,,no,yes
+evt-000443,2026-08-17T11:33:36.474000+00:00,inventory-svc,ERROR,org.apache.kafka.clients.consumer.CommitFailedException: Commit cannot be completed since the group has already rebalanced. consumer_lag=128441 topic=inventory.updates group=inventory-svc-g1 rid=req_241629441437,,,,no,no
+evt-000444,2026-08-17T13:02:13.615000+00:00,payments-gw,ERROR,Stripe RateLimitError 429 on /v1/payment_intents; quota exceeded for live mode. rid=req_153721503747,,,,no,no
+evt-000445,2026-08-17T11:31:47.797000+00:00,auth-svc,ERROR,"com.lyzr.auth.JwtException: JWT expired at 2026-08-17T12:00:00Z, current time 2026-08-17T14:22:01Z. Also failed to fetch JWKS from https://idp.internal/.well-known/jwks.json status=401 invalid_client rid=req_653234736946
+    at com.lyzr.auth.TokenVerifier.verify(TokenVerifier.java:64)",,,,no,no
+evt-000446,2026-08-17T08:09:57.371000+00:00,checkout-api,ERROR,"org.postgresql.util.PSQLException: FATAL: remaining connection slots are reserved for non-replication superuser connections datasource=checkout-db pool=HikariPool-1 active=50 idle=0 awaiting=24 rid=req_870347176290
+    at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:180)
+    at com.lyzr.checkout.OrderRepo.insert(OrderRepo.java:88)",database,connection_pool_exhaustion,increase_db_pool,yes,no
+evt-000447,2026-08-17T10:34:52.345000+00:00,worker-jobs,ERROR,filesystem /var at 96% on worker-jobs; log rotation failed: ENOSPC (no space left on device) rid=req_436087032509,,,,no,no
+evt-000448,2026-08-17T12:10:09.658000+00:00,auth-svc,INFO,liveness probe passed kube_probe=http host=ip-10-0-9-81 rid=req_551697162395,,,,no,yes
+evt-000449,2026-08-17T10:10:19.059000+00:00,checkout-api,ERROR,"java.lang.NullPointerException: Cannot invoke ""Cart.getItems()"" because ""cart"" is null at com.lyzr.checkout.CartService.addItem(CartService.java:41) deploy=checkout-api:1.18.0 rid=req_716548835033
+    at com.lyzr.checkout.CheckoutController.post(CheckoutController.java:22)",,,,no,no
+evt-000450,2026-08-17T11:55:12.149000+00:00,auth-svc,INFO,login success user_hash=0e5dd462 method=password rid=req_047368967775,,,,no,yes
+evt-000451,2026-08-17T13:06:36.335000+00:00,notify-svc,WARN,retry succeeded on attempt=2 op=fetch-profile rid=req_739199717879 elapsed_ms=40,,,,no,yes
+evt-000452,2026-08-17T09:01:57.472000+00:00,cart-svc,INFO,liveness probe passed kube_probe=http host=ip-10-0-4-219 rid=req_174847185866,,,,no,yes
+evt-000453,2026-08-17T12:42:52.475000+00:00,payments-gw,INFO,connection pool stats active=3 idle=12 waiters=0 rid=req_758731991785,,,,no,yes
+evt-000454,2026-08-17T10:30:02.548000+00:00,checkout-api,ERROR,"java.lang.NullPointerException: Cannot invoke ""Cart.getItems()"" because ""cart"" is null at com.lyzr.checkout.CartService.addItem(CartService.java:41) deploy=checkout-api:1.18.0 rid=req_453340857127
+    at com.lyzr.checkout.CheckoutController.post(CheckoutController.java:22)",,,,no,no
+evt-000455,2026-08-17T11:16:56.069000+00:00,checkout-api,ERROR,"java.lang.NullPointerException: Cannot invoke ""Cart.getItems()"" because ""cart"" is null at com.lyzr.checkout.CartService.addItem(CartService.java:41) deploy=checkout-api:1.18.0 rid=req_389187643698
+    at com.lyzr.checkout.CheckoutController.post(CheckoutController.java:22)",application,null_dereference,rollback_deploy,yes,no

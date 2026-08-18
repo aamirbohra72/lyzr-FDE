@@ -1,0 +1,68 @@
+{
+  "version": "1.0.0",
+  "categories": [
+    "noise",
+    "database",
+    "auth",
+    "payments",
+    "cache",
+    "application",
+    "infrastructure",
+    "streaming",
+    "unknown"
+  ],
+  "root_causes": [
+    "none",
+    "connection_pool_exhaustion",
+    "expired_credentials",
+    "downstream_timeout",
+    "memory_pressure",
+    "null_dereference",
+    "disk_full",
+    "rate_limited",
+    "consumer_lag",
+    "unknown"
+  ],
+  "remediations": [
+    {
+      "id": "no_action",
+      "when": "Noise, health checks, successful retries, deprecation warnings. Do not page."
+    },
+    {
+      "id": "increase_db_pool",
+      "when": "Postgres/MySQL connection pool exhausted or remaining slots reserved."
+    },
+    {
+      "id": "rotate_credentials",
+      "when": "JWT/JWKS/OAuth client secret expired or rejected."
+    },
+    {
+      "id": "retry_with_backoff",
+      "when": "Downstream payment or HTTP 504/timeout. Transient. Do not invent a code change."
+    },
+    {
+      "id": "scale_up_replicas",
+      "when": "Redis/cache memory pressure, eviction storm, replica CPU saturation."
+    },
+    {
+      "id": "rollback_deploy",
+      "when": "Null dereference / NPE in application code that started after a deploy."
+    },
+    {
+      "id": "expand_volume",
+      "when": "Disk full or filesystem at or above 95%."
+    },
+    {
+      "id": "request_quota_increase",
+      "when": "Provider 429 / rate limit from Stripe or similar. Not a bug in our code."
+    },
+    {
+      "id": "restart_consumer",
+      "when": "Kafka consumer lag or CommitFailedException on a stuck consumer group."
+    },
+    {
+      "id": "human_review",
+      "when": "Low confidence, unknown signature, or conflicting signals. Never guess a fix."
+    }
+  ]
+}

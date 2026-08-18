@@ -1,0 +1,14 @@
+{
+  "n_events": 455,
+  "naive_llm_calls": 455,
+  "optimized_llm_calls": 16,
+  "cheap_path_events": 200,
+  "naive_prompt_tokens": 48078,
+  "optimized_prompt_tokens": 6950,
+  "naive_est_cost_usd": 0.939195,
+  "optimized_est_cost_usd": 0.00277,
+  "est_cost_cut_pct": 99.7,
+  "naive_tokens_per_task": 285.67,
+  "optimized_tokens_per_task": 21.6,
+  "note": "Preflight using tiktoken on the actual prompts + 180 completion tokens/call guess + OpenAI list prices. Live Studio run replaces the guess with API usage and adds latency."
+}

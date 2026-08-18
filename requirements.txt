@@ -1,0 +1,6 @@
+pandas>=2.2
+pydantic>=2.7
+python-dotenv>=1.0
+requests>=2.32
+fpdf2>=2.8
+tiktoken>=0.7
